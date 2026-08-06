@@ -102,3 +102,7 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          # GitHub Pages publish can take 6-10+ min during backend congestion;
+          # the action's default cap is 10 min (600000 ms). Raise to 20 min.
+          timeout: 1200000
