@@ -23,6 +23,7 @@ on:
 permissions:
   contents: read
   pages: write
+  id-token: write
 
 concurrency:
   group: pages
@@ -110,9 +111,19 @@ jobs:
           fi
           echo "artifact_id=$artifact_id"
 
+          # Pages deployments on a custom domain require an OIDC token
+          # (POST /pages/deployments rejects payloads without oidc_token).
+          id_token="$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=github-pages" | jq -r .value)"
+          if [ -z "$id_token" ] || [ "$id_token" = "null" ]; then
+            echo "::error::failed to fetch OIDC token (id-token: write required)"
+            exit 1
+          fi
+
           deployment_id="$(gh api -X POST "repos/$REPO/pages/deployments" \
-            -f "artifact_id=$artifact_id" \
+            -F "artifact_id=$artifact_id" \
             -f "pages_build_version=$BUILD_VERSION" \
+            -f "oidc_token=$id_token" \
             --jq '.id')"
           echo "deployment_id=$deployment_id"
 
