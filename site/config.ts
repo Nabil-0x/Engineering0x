@@ -36,10 +36,10 @@ export const site = {
 
   /* Identity */
   name: "Ann Naser Nabil",
-  role: "AI/ML & backend engineer",
+  role: "AI/ML software engineer",
   headline: "From the lab bench to production.",
   intro:
-    "The open lab notebook of Ann Naser Nabil — an AI/ML & backend engineer: applied research, systems that stay up, and the craft of shipping software in the open.",
+    "The open lab notebook of Ann Naser Nabil — an AI/ML software engineer: applied research, systems that stay up, and the craft of shipping software in the open.",
 
   /* Availability badge (hero) */
   availability: {
@@ -153,15 +153,6 @@ export const site = {
     backend: ["TypeScript", "Node.js", "FastAPI", "DuckDB", "PostgreSQL", "n8n"],
     systems: ["Docker", "GitHub Actions", "Linux", "CI/CD"],
   },
-
-  /* Real `git log --oneline` of this repo — the boot terminal shows the top 3 */
-  gitLog: [
-    "d946f45 ci: drop standalone typecheck step; rely on next build's type checking",
-    "fbfa05f Add GitHub Pages deploy workflow",
-    "07370a9 Add Phase 1 site scaffold and design primitives",
-    "37a842e Add design system and build plan",
-    "96a1b71 Initial commit",
-  ],
 } as const;
 
 /** Socials actually rendered = non-null links, in this order. */

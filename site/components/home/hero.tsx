@@ -7,15 +7,21 @@ import { site } from "@/config";
 import { SocialLinks } from "./social-links";
 
 /**
- * Boot lines are built from config: the machine types who it is, the last
- * three real commits, and a deploy status. The checkmark is the escape
- * character \u2713 (a string char, not an emoji).
+ * Boot lines are built from config: the machine types who it is, its main
+ * work, the product in build, the research log, and a deploy status. The
+ * checkmark is the escape character \u2713 (a string char, not an emoji).
  */
 const bootLines = [
   "$ whoami",
-  site.name,
+  `${site.name} — ${site.role}`,
+  "$ work --focus",
+  "information retrieval \u00B7 AI automation",
+  "$ project --status",
+  "doshomikielts.com — building",
   "$ git log --oneline -3",
-  ...site.gitLog.slice(0, 3),
+  "BENI Global 10 — 522K articles \u00B7 10 languages",
+  "CB-SentiLex — central bank stance benchmark",
+  "RAG playbook — 34 projects \u00B7 10 concept tracks",
   "$ deploy --status",
   "\u2713 live at nabil.dev.bd",
   "$ ",
