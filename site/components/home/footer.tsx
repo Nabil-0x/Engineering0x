@@ -13,7 +13,7 @@ export function Footer() {
           <div className="flex max-w-xs flex-col gap-3">
             <a
               href="#main"
-              aria-label="Engineering0x home"
+              aria-label="Ann Naser Nabil home"
               className="font-mono text-sm text-text-primary"
             >
               {site.wordmark}

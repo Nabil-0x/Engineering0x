@@ -67,7 +67,7 @@ export default function Home() {
           <div className="mt-12 grid grid-flow-dense grid-cols-1 gap-6 md:grid-cols-3 md:auto-rows-fr">
             <BentoCard
               variant="image"
-              image={{ src: labGrid.src, alt: "Abstract dashboard of the Engineering0x lab" }}
+              image={{ src: labGrid.src, alt: "Abstract dashboard of the lab" }}
               overline="Field notes"
               title="Building at the terminal"
               description="A running log of applied AI and backend work — data pipelines, inference services, and the boring infrastructure that keeps them alive."

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * Engineering0x token layer — materializes DESIGN.md §2 (color), §4 (spacing).
+ * Site token layer — materializes DESIGN.md §2 (color), §4 (spacing).
  * DESIGN.md is the single source of truth; components reference these tokens only.
  */
 

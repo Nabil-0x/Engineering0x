@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Engineering0x — AI/ML & Backend Engineering",
-    template: "%s · Engineering0x",
+    default: "Ann Naser Nabil — AI/ML & Backend Engineer",
+    template: "%s · Ann Naser Nabil",
   },
   description:
     "Notes from the lab bench: applied AI/ML engineering, backend systems, and the craft of building software that actually ships.",

@@ -57,7 +57,7 @@ export function Hero() {
       <div className="relative mx-auto w-full max-w-4xl px-4 pb-32 md:pb-48">
         <TerminalWindow
           variant="boot"
-          title="engineering0x — zsh"
+          title={`${site.wordmark} — zsh`}
           lines={bootLines}
           footer="boot complete — static export · 0 runtime deps"
         />

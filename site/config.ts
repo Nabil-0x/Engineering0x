@@ -1,5 +1,5 @@
 /**
- * site/config.ts — the single content source for the Engineering0x home page.
+ * site/config.ts — the single content source for the home page.
  *
  * Edit this file, not the components. Every section reads from here.
  *
@@ -37,14 +37,14 @@ export type SocialLink = {
 };
 
 export const site = {
-  wordmark: "~/engineering0x",
+  wordmark: "~/ann-nabil",
 
   /* Identity */
   name: "Ann Naser Nabil",
   role: "AI/ML & backend engineer",
   headline: "From the lab bench to production.",
   intro:
-    "Engineering0x is the open lab notebook of an AI/ML and backend engineer: applied research, systems that stay up, and the craft of shipping software in the open.",
+    "The open lab notebook of Ann Naser Nabil — an AI/ML & backend engineer: applied research, systems that stay up, and the craft of shipping software in the open.",
 
   /* Availability badge (hero) */
   availability: {

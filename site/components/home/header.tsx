@@ -24,7 +24,7 @@ export function Header() {
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-8 px-4">
         <a
           href="#main"
-          aria-label="Engineering0x home"
+          aria-label="Ann Naser Nabil home"
           className="font-mono text-sm text-text-primary"
         >
           {site.wordmark}
@@ -85,7 +85,7 @@ export function Header() {
 
               <Dialog.Title className="sr-only">Navigation</Dialog.Title>
               <Dialog.Description className="sr-only">
-                Site navigation for Engineering0x
+                Site navigation for Ann Naser Nabil
               </Dialog.Description>
 
               <nav className="mt-6 flex flex-col">
