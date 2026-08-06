@@ -1,8 +1,11 @@
 name: Deploy Pages
 
-# Static site (site/) → GitHub Pages at https://nabil0x.github.io/Engineering0x
-# CI gates every push/PR; CD builds + deploys on main only.
-# Repo settings required: Settings → Pages → Source = "GitHub Actions".
+# Static site (site/) → GitHub Pages at https://nabil.dev.bd (custom domain).
+# Branch-based deploy on purpose: the Pages deployments-API queue (used by
+# actions/deploy-pages@v4) has been getting stuck for 10+ min, and that
+# action hard-caps its own wait at 10 min. Pushing site/out to the gh-pages
+# branch uses a different serving path and deploys in ~1-2 min.
+# Repo settings required: Settings → Pages → Source = "Deploy from a branch" → gh-pages.
 
 on:
   push:
@@ -18,9 +21,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write # peaceiris/actions-gh-pages pushes site/out to the gh-pages branch
 
 concurrency:
   group: pages
@@ -63,9 +64,6 @@ jobs:
     if: github.ref == 'refs/heads/main'
     needs: ci
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     defaults:
       run:
         working-directory: site
@@ -91,18 +89,9 @@ jobs:
       - name: Build static export
         run: pnpm build
 
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Deploy to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          path: site/out
-
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4
-        with:
-          # GitHub Pages publish can take 6-10+ min during backend congestion;
-          # the action's default cap is 10 min (600000 ms). Raise to 20 min.
-          timeout: 1200000
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: site/out
+          publish_branch: gh-pages
