@@ -24,7 +24,7 @@ export function Nav() {
           aria-label="Ann Naser Nabil home"
           className="font-mono text-sm text-text-primary"
         >
-                  ~/ann-nabil
+                  ~/ann-naser-nabil
           <span aria-hidden className="text-accent-primary">
             {"\u258D"}
           </span>
@@ -64,7 +64,7 @@ export function Nav() {
             >
               <div className="flex items-center justify-between">
                 <p className="font-mono text-sm text-text-primary">
-          ~/ann-nabil
+          ~/ann-naser-nabil
                   <span aria-hidden className="text-accent-primary">
                     {"\u258D"}
                   </span>

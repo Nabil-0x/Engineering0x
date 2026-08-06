@@ -11,7 +11,7 @@ export type TerminalVariant = "boot" | "code" | "metric";
 
 export interface TerminalWindowProps {
   variant: TerminalVariant;
-  /** Chrome bar label, e.g. "~/ann-nabil — zsh". */
+  /** Chrome bar label, e.g. "~/ann-naser-nabil — zsh". */
   title?: string;
   /** Boot variant: lines typed in sequence (~60ms/char). */
   lines?: string[];
@@ -33,7 +33,7 @@ export interface TerminalWindowProps {
  */
 export function TerminalWindow({
   variant,
-  title = "~/ann-nabil — zsh",
+  title = "~/ann-naser-nabil — zsh",
   lines = [],
   code,
   children,

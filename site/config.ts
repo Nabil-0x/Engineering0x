@@ -32,7 +32,7 @@ export type SocialLink = {
 };
 
 export const site = {
-  wordmark: "~/ann-nabil",
+  wordmark: "~/ann-naser-nabil",
 
   /* Identity */
   name: "Ann Naser Nabil",
