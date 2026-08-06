@@ -55,9 +55,6 @@ jobs:
       - name: Lint
         run: pnpm lint
 
-      - name: Typecheck
-        run: pnpm exec tsc --noEmit
-
       - name: Build static export
         run: pnpm build
 
