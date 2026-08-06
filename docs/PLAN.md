@@ -84,14 +84,7 @@ If auth sessions, server-side streaming, or SSR become requirements → move dep
 
 ## 3. Design System (`DESIGN.md` — created before any component)
 
-Dark engineering terminal, Awwwards-tier surface:
-
-- **Base**: near-black blue `#0B0E14`, elevated `#11151D`, glass cards with `backdrop-blur`
-- **Accents**: terminal cyan `#22D3EE` (primary) + violet `#8B5CF6` (secondary), semantic green/amber/red for status
-- **Type**: Inter for body, **Geist Mono** for terminal/code/labels — monospace everywhere metadata lives
-- **Texture**: faint grid background + noise, accent glow, 12–16px card radius
-- **Motion**: 150–300ms ease-out, transform/opacity only, every animation maps to a real state
-- **No emojis as icons** — Lucide SVG set
+See **`DESIGN.md`** (repo root) — the single source of truth for all visual decisions. Summary: dark engineering terminal, warm parchment text (`#FAF9F6`) on cool near-black (`#0B0E14`), **one** cyan interactive accent (violet = rare AI-semantic ink only), Geist + Geist Mono (regular-weight dominance, no 700), borders-only depth (no glassmorphism, no shadows), 4px spacing base with `py-32 md:py-48` chapters, GSAP motion engine, no emojis as icons (SVG icon set).
 
 ---
 

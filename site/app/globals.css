@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/*
+ * Engineering0x token layer — materializes DESIGN.md §2 (color), §4 (spacing).
+ * DESIGN.md is the single source of truth; components reference these tokens only.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- DESIGN.md §2 Color ---- */
+  --surface-primary: #0b0e14;
+  --surface-secondary: #10151e;
+  --surface-elevated: #161c28;
+  --surface-veil: rgba(255, 255, 255, 0.04);
+  --text-primary: #faf9f6;
+  --text-secondary: #aeaeab;
+  --text-tertiary: #868584;
+  --border-default: rgba(226, 226, 226, 0.35);
+  --border-subtle: rgba(226, 226, 226, 0.12);
+  --accent-primary: #22d3ee;
+  --accent-hover: #67e8f9;
+  --accent-ink: #8b5cf6;
+  --status-success: #34d399;
+  --status-warning: #fbbf24;
+  --status-error: #f87171;
+  --status-info: #22d3ee;
+  --grid-line: rgba(34, 211, 238, 0.08);
+  --syntax-keyword: #22d3ee;
+  --syntax-string: #a5b4fc;
+  --syntax-number: #fbbf24;
+  --syntax-comment: #64748b;
+  --syntax-fn: #faf9f6;
+
+  /* ---- DESIGN.md §4 Spacing (4px base) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --space-48: 192px;
+}
+
+@theme inline {
+  --color-surface-primary: var(--surface-primary);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-veil: var(--surface-veil);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-border-default: var(--border-default);
+  --color-border-subtle: var(--border-subtle);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-status-success: var(--status-success);
+  --color-status-warning: var(--status-warning);
+  --color-status-error: var(--status-error);
+  --color-status-info: var(--status-info);
+  --color-grid-line: var(--grid-line);
+  --color-syntax-keyword: var(--syntax-keyword);
+  --color-syntax-string: var(--syntax-string);
+  --color-syntax-number: var(--syntax-number);
+  --color-syntax-comment: var(--syntax-comment);
+  --color-syntax-fn: var(--syntax-fn);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--surface-primary);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent-primary);
+  color: #04121a;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Faint engineering grid — hero/terminal backdrop only */
+.bg-grid {
+  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
