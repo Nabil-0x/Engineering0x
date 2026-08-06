@@ -16,6 +16,7 @@ export interface Post {
   title: string;
   excerpt: string;
   tags: PostTag[];
+  href?: string;
 }
 
 export interface PostCardProps {
@@ -58,7 +59,7 @@ export function PostCard({ post, featured = false, className }: PostCardProps) {
 
       <p className="mt-auto">
         <a
-          href="#"
+          href={post.href ?? "#"}
           className="inline-flex items-center gap-2 font-mono text-sm text-text-primary transition-colors duration-200 after:absolute after:inset-0 hover:text-accent-primary"
         >
           Read

@@ -6,50 +6,10 @@ import { Hero } from "@/components/home/hero";
 import { Projects } from "@/components/home/projects";
 import { Skills } from "@/components/home/skills";
 import { BentoCard } from "@/components/primitives/bento-card";
-import { PostCard, type Post } from "@/components/primitives/post-card";
+import { PostCard } from "@/components/primitives/post-card";
 import { SectionHeader } from "@/components/primitives/section-header";
 import labGrid from "@/public/lab-grid.svg";
 import { site } from "@/config";
-
-const featuredPost: Post = {
-  category: "Applied ML",
-  date: "Jul 14, 2026",
-  dateTime: "2026-07-14",
-  title: "Fine-tuning under 10 GB of VRAM",
-  excerpt:
-    "A practical walkthrough of LoRA fine-tuning on a single consumer GPU: sharding, quantization, and the metrics that actually moved.",
-  tags: [
-    { label: "LoRA", variant: "ai" },
-    { label: "PyTorch", variant: "tech" },
-    { label: "shipped", variant: "status", status: "success" },
-  ],
-};
-
-const backendPost: Post = {
-  category: "Backend",
-  date: "Jun 30, 2026",
-  dateTime: "2026-06-30",
-  title: "Postgres at 100k writes per second, without the drama",
-  excerpt:
-    "What it took to keep a write-heavy Postgres cluster boring: partitioning, connection pooling, and knowing when to say no.",
-  tags: [
-    { label: "PostgreSQL", variant: "tech" },
-    { label: "Go", variant: "tech" },
-  ],
-};
-
-const toolingPost: Post = {
-  category: "Tooling",
-  date: "Jun 12, 2026",
-  dateTime: "2026-06-12",
-  title: "A CI pipeline that fails fast and tells you why",
-  excerpt:
-    "Designing a pipeline where a failure is a message, not a mystery — with the exact exit codes and artifacts to prove it.",
-  tags: [
-    { label: "GitHub Actions", variant: "tech" },
-    { label: "green", variant: "status", status: "success" },
-  ],
-};
 
 export default function Home() {
   return (
@@ -110,9 +70,9 @@ export default function Home() {
             meta="Field reports, post-mortems and tutorials — every post is a transcript of work that actually ran."
           />
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-            <PostCard post={featuredPost} featured />
-            <PostCard post={backendPost} />
-            <PostCard post={toolingPost} />
+            {site.posts.map((post, i) => (
+              <PostCard key={post.title} post={post} featured={i === 0} />
+            ))}
           </div>
         </div>
       </section>

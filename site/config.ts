@@ -9,6 +9,8 @@
  * ────────────────────────────────────────────────────────────────────────────
  */
 
+import type { Post } from "@/components/primitives/post-card";
+
 export type Project = {
   name: string;
   description: string;
@@ -87,7 +89,7 @@ export const site = {
     {
       name: "RAG Playbook",
       description:
-        "RAG from zero to advanced — a hands-on curriculum of 17 projects and a capstone, one pipeline with swappable components.",
+        "A hands-on RAG portfolio: 34 project cards and 10 concept tracks — every lab swaps one pipeline component and measures what changed.",
       stack: ["Jupyter", "RAG", "LLMs"],
       href: "https://github.com/nabil0x/rag-playbook",
     },
@@ -99,11 +101,57 @@ export const site = {
     },
   ] as Project[],
 
+  /* Featured writing — the Writing section renders only when non-empty */
+  posts: [
+    {
+      category: "Research",
+      date: "Jun 8, 2026",
+      dateTime: "2026-06-08",
+      title: "BENI Global 10: economic narratives across 10 languages",
+      excerpt:
+        "A multilingual economic narrative corpus — 522,397 economically-relevant articles in 10 languages across 7 language families, filtered from 2.8M raw documents.",
+      tags: [
+        { label: "Bangla NLP", variant: "ai" },
+        { label: "Multilingual", variant: "ai" },
+        { label: "published", variant: "status", status: "success" },
+      ],
+      href: "https://github.com/nabil0x/beni-multilingual",
+    },
+    {
+      category: "Research",
+      date: "Jul 13, 2026",
+      dateTime: "2026-07-13",
+      title: "CB-SentiLex: an auditable weak-supervision framework for central bank stance",
+      excerpt:
+        "Stance detection over Bangladesh Bank monetary policy statements (2006–2026): 7,432 classified sentences, a curated lexicon and a trained DistilBERT checkpoint, released with a DOI.",
+      tags: [
+        { label: "Bangla NLP", variant: "ai" },
+        { label: "Weak supervision", variant: "tech" },
+        { label: "DOI", variant: "status", status: "success" },
+      ],
+      href: "https://github.com/nabil0x/CB-Sentilex-Bengali",
+    },
+    {
+      category: "Tutorial",
+      date: "Aug 2, 2026",
+      dateTime: "2026-08-02",
+      title: "RAG the way it is actually engineered",
+      excerpt:
+        "34 project cards and 10 concept tracks: every lab swaps one part of the RAG pipeline — loading, chunking, retrieval, reranking, evaluation — and measures what changed.",
+      tags: [
+        { label: "RAG", variant: "ai" },
+        { label: "LLMs", variant: "ai" },
+        { label: "notebooks", variant: "tech" },
+      ],
+      href: "https://github.com/nabil0x/rag-playbook",
+    },
+  ] as Post[],
+
   /* Skill matrix — grouped for the tabbed presentation */
   skills: {
-    ai: ["PyTorch", "Transformers", "RAG pipelines", "LoRA fine-tuning"],
-    backend: ["TypeScript", "Go", "Node.js", "Python", "PostgreSQL", "Redis", "Kafka"],
-    systems: ["Kubernetes", "Docker", "GitHub Actions", "Linux"],
+    ai: ["Python", "PyTorch", "Transformers", "RAG pipelines", "LoRA fine-tuning"],
+    backend: ["TypeScript", "Node.js", "FastAPI", "DuckDB", "PostgreSQL", "n8n"],
+    systems: ["Docker", "GitHub Actions", "Linux", "CI/CD"],
   },
 
   /* Real `git log --oneline` of this repo — the boot terminal shows the top 3 */
