@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Abstract lab dashboard: terminal grid, panels and a cyan signal line">
+  <rect width="800" height="500" fill="#0B0E14"/>
+  <g stroke="#22D3EE" stroke-opacity="0.08" stroke-width="1">
+    <path d="M0 100 H800 M0 200 H800 M0 300 H800 M0 400 H800"/>
+    <path d="M100 0 V500 M200 0 V500 M300 0 V500 M400 0 V500 M500 0 V500 M600 0 V500 M700 0 V500"/>
+  </g>
+  <g fill="#10151E" stroke="#22D3EE" stroke-opacity="0.25" stroke-width="1">
+    <rect x="96" y="88" width="240" height="160" rx="8"/>
+    <rect x="368" y="88" width="144" height="96" rx="8"/>
+    <rect x="544" y="88" width="160" height="96" rx="8"/>
+    <rect x="96" y="280" width="144" height="120" rx="8"/>
+    <rect x="272" y="280" width="240" height="120" rx="8"/>
+    <rect x="544" y="216" width="160" height="184" rx="8"/>
+  </g>
+  <g fill="#FAF9F6" fill-opacity="0.9">
+    <circle cx="120" cy="112" r="4"/>
+    <circle cx="140" cy="112" r="4"/>
+    <circle cx="160" cy="112" r="4"/>
+  </g>
+  <path d="M120 420 L220 380 L320 396 L420 340 L520 360 L620 300" fill="none" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="2"/>
+  <circle cx="620" cy="300" r="5" fill="#22D3EE"/>
+</svg>
