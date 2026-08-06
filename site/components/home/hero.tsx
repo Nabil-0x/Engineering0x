@@ -17,7 +17,7 @@ const bootLines = [
   "$ git log --oneline -3",
   ...site.gitLog.slice(0, 3),
   "$ deploy --status",
-  "\u2713 live at /Engineering0x",
+  "\u2713 live at nabil.dev.bd",
   "$ ",
 ];
 

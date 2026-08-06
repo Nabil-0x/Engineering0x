@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   },
   description:
     "Notes from the lab bench: applied AI/ML engineering, backend systems, and the craft of building software that actually ships.",
-  metadataBase: new URL("https://nabil0x.github.io/Engineering0x"),
+  metadataBase: new URL("https://nabil.dev.bd"),
 };
 
 export default function RootLayout({
