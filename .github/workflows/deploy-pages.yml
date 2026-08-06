@@ -1,11 +1,11 @@
 name: Deploy Pages
 
 # Static site (site/) → GitHub Pages at https://nabil.dev.bd (custom domain).
-# Branch-based deploy on purpose: the Pages deployments-API queue (used by
-# actions/deploy-pages@v4) has been getting stuck for 10+ min, and that
-# action hard-caps its own wait at 10 min. Pushing site/out to the gh-pages
-# branch uses a different serving path and deploys in ~1-2 min.
-# Repo settings required: Settings → Pages → Source = "Deploy from a branch" → gh-pages.
+# The Deploy step polls the Pages deployments API itself instead of using
+# actions/deploy-pages@v4, because that action hard-caps its wait at 10 min
+# (Math.min(input, 600000)) and GitHub's Pages queue can take longer to drain.
+# We poll for up to 45 min so a congested queue no longer fails the deploy.
+# Repo settings required: Settings → Pages → Source = "GitHub Actions".
 
 on:
   push:
@@ -21,7 +21,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write # peaceiris/actions-gh-pages pushes site/out to the gh-pages branch
+  contents: read
+  pages: write
 
 concurrency:
   group: pages
@@ -89,9 +90,51 @@ jobs:
       - name: Build static export
         run: pnpm build
 
-      - name: Deploy to gh-pages branch
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: site/out
-          publish_branch: gh-pages
+          path: site/out
+
+      - name: Deploy (no 10-min cap)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          REPO="${{ github.repository }}"
+          RUN_ID="${{ github.run_id }}"
+          BUILD_VERSION="${{ github.sha }}"
+
+          artifact_id="$(gh api "repos/$REPO/actions/runs/$RUN_ID/artifacts?name=github-pages" --jq '.artifacts[0].id')"
+          if [ -z "$artifact_id" ] || [ "$artifact_id" = "null" ]; then
+            echo "::error::no 'github-pages' artifact found in run $RUN_ID"
+            exit 1
+          fi
+          echo "artifact_id=$artifact_id"
+
+          deployment_id="$(gh api -X POST "repos/$REPO/pages/deployments" \
+            -f "artifact_id=$artifact_id" \
+            -f "pages_build_version=$BUILD_VERSION" \
+            --jq '.id')"
+          echo "deployment_id=$deployment_id"
+
+          # Wait up to 45 min (actions/deploy-pages@v4 would abort at 10).
+          deadline=$(( $(date +%s) + 2700 ))
+          while true; do
+            status="$(gh api "repos/$REPO/pages/deployments/$deployment_id" --jq '.status')"
+            echo "[$(date -u +%H:%M:%S)] deployment status: $status"
+            case "$status" in
+              succeed)
+                echo "Deployed successfully."
+                exit 0
+                ;;
+              deployment_failed|deployment_perms_error|deployment_content_failed|deployment_cancelled|deployment_lost)
+                echo "::error::deployment ended with status: $status"
+                exit 1
+                ;;
+            esac
+            if [ "$(date +%s)" -ge "$deadline" ]; then
+              echo "::error::deployment still '$status' after 45 min; cancelling"
+              gh api -X POST "repos/$REPO/pages/deployments/$deployment_id/cancel" >/dev/null 2>&1 || true
+              exit 1
+            fi
+            sleep 15
+          done
