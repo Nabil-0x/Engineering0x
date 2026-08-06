@@ -1,0 +1,105 @@
+/**
+ * site/config.ts — the single content source for the Engineering0x home page.
+ *
+ * Edit this file, not the components. Every section reads from here.
+ *
+ * ── TODO — user content to fill in ─────────────────────────────────────────
+ *  • linkedin: paste your LinkedIn profile URL (currently null → not rendered)
+ *  • twitter:  paste your X/Twitter profile URL (currently null → not rendered)
+ *  • bio:      optional 3–5 sentence personal bio; while null, the About
+ *              section speaks in the site's "open lab notebook" voice
+ *  • stats:    add honest numbers, e.g. [{ figure: "6", label: "years of backend engineering" }];
+ *              the stats bar renders only when this array is non-empty
+ *  • projects: add real projects (see Project type); the Projects section
+ *              renders only when this array is non-empty
+ *  • skills:   trim or extend to what you actually use
+ * ────────────────────────────────────────────────────────────────────────────
+ */
+
+export type Project = {
+  name: string;
+  description: string;
+  stack: string[];
+  href?: string;
+};
+
+export type Stat = {
+  figure: string;
+  label: string;
+};
+
+export type SocialIcon = "mail" | "github" | "linkedin" | "x";
+
+export type SocialLink = {
+  icon: SocialIcon;
+  label: string;
+  href: string;
+};
+
+export const site = {
+  wordmark: "~/engineering0x",
+
+  /* Identity */
+  name: "Ann Naser Nabil",
+  role: "AI/ML & backend engineer",
+  headline: "From the lab bench to production.",
+  intro:
+    "Engineering0x is the open lab notebook of an AI/ML and backend engineer: applied research, systems that stay up, and the craft of shipping software in the open.",
+
+  /* Availability badge (hero) */
+  availability: {
+    label: "open to work",
+    tone: "success", // success | warning | error → status token
+  },
+
+  /* Contact + socials */
+  links: {
+    email: "ann.n.nabil@gmail.com",
+    github: "https://github.com/nabil0x",
+    linkedin: null, // TODO: paste your LinkedIn profile URL
+    twitter: null, // TODO: paste your X/Twitter profile URL
+  },
+
+  /* Nav anchors — order matters; only link to sections that exist on the page */
+  nav: [
+    { label: "Work", href: "#work" },
+    { label: "About", href: "#about" },
+    { label: "Skills", href: "#skills" },
+    { label: "Writing", href: "#writing" },
+    { label: "Contact", href: "#contact" },
+  ],
+
+  /* Stats bar — renders only when non-empty */
+  stats: [] as Stat[], // TODO: add honest numbers (see Stat type above)
+
+  /* Featured projects — renders only when non-empty */
+  projects: [] as Project[], // TODO: add real projects (see Project type above)
+
+  /* Skill matrix — grouped for the tabbed presentation */
+  skills: {
+    ai: ["PyTorch", "Transformers", "RAG pipelines", "LoRA fine-tuning"],
+    backend: ["TypeScript", "Go", "Node.js", "Python", "PostgreSQL", "Redis", "Kafka"],
+    systems: ["Kubernetes", "Docker", "GitHub Actions", "Linux"],
+  },
+
+  /* Real `git log --oneline` of this repo — the boot terminal shows the top 3 */
+  gitLog: [
+    "d946f45 ci: drop standalone typecheck step; rely on next build's type checking",
+    "fbfa05f Add GitHub Pages deploy workflow",
+    "07370a9 Add Phase 1 site scaffold and design primitives",
+    "37a842e Add design system and build plan",
+    "96a1b71 Initial commit",
+  ],
+} as const;
+
+/** Socials actually rendered = non-null links, in this order. */
+export const socials: SocialLink[] = [
+  { icon: "mail", label: "Email", href: `mailto:${site.links.email}` },
+  { icon: "github", label: "GitHub", href: site.links.github },
+  ...(site.links.linkedin
+    ? [{ icon: "linkedin" as const, label: "LinkedIn", href: site.links.linkedin }]
+    : []),
+  ...(site.links.twitter
+    ? [{ icon: "x" as const, label: "X / Twitter", href: site.links.twitter }]
+    : []),
+];

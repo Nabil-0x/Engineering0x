@@ -1,0 +1,67 @@
+"use client";
+
+import { Button } from "@/components/primitives/button";
+import { Tag } from "@/components/primitives/tag";
+import { TerminalWindow } from "@/components/primitives/terminal-window";
+import { site } from "@/config";
+import { SocialLinks } from "./social-links";
+
+/**
+ * Boot lines are built from config: the machine types who it is, the last
+ * three real commits, and a deploy status. The checkmark is the escape
+ * character \u2713 (a string char, not an emoji).
+ */
+const bootLines = [
+  "$ whoami",
+  site.name,
+  "$ git log --oneline -3",
+  ...site.gitLog.slice(0, 3),
+  "$ deploy --status",
+  "\u2713 live at /Engineering0x",
+  "$ ",
+];
+
+/**
+ * Hero — DESIGN.md §1 atmosphere. Faint engineering grid backdrop, eyebrow,
+ * headline, intro, availability badge, socials and CTAs, then the booting
+ * terminal window (the signature). Static entrance: the typewriter is the
+ * animation — no competing mount animation.
+ */
+export function Hero() {
+  return (
+    <section className="relative overflow-hidden">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid" />
+      <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-32 md:pb-24 md:pt-48">
+        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-accent-primary">
+          {site.name} — {site.role}
+        </p>
+        <h1 className="mt-6 max-w-5xl text-[clamp(3rem,5vw,5.5rem)] leading-none tracking-[-0.02em] text-text-primary">
+          {site.headline}
+        </h1>
+        <p className="mt-8 max-w-2xl text-xl leading-[1.4] tracking-[-0.005em] text-text-secondary">
+          {site.intro}
+        </p>
+        <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <Tag variant="status" status={site.availability.tone} label={site.availability.label} />
+          <SocialLinks />
+        </div>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Button asChild>
+            <a href="#work">View the work</a>
+          </Button>
+          <Button asChild variant="secondary">
+            <a href="#writing">Read the writing</a>
+          </Button>
+        </div>
+      </div>
+      <div className="relative mx-auto w-full max-w-4xl px-4 pb-32 md:pb-48">
+        <TerminalWindow
+          variant="boot"
+          title="engineering0x — zsh"
+          lines={bootLines}
+          footer="boot complete — static export · 0 runtime deps"
+        />
+      </div>
+    </section>
+  );
+}
