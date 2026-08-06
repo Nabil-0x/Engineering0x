@@ -3,15 +3,8 @@
  *
  * Edit this file, not the components. Every section reads from here.
  *
- * ── TODO — user content to fill in ─────────────────────────────────────────
- *  • linkedin: paste your LinkedIn profile URL (currently null → not rendered)
+ * ── Remaining TODO — user content ──────────────────────────────────────────
  *  • twitter:  paste your X/Twitter profile URL (currently null → not rendered)
- *  • bio:      optional 3–5 sentence personal bio; while null, the About
- *              section speaks in the site's "open lab notebook" voice
- *  • stats:    add honest numbers, e.g. [{ figure: "6", label: "years of backend engineering" }];
- *              the stats bar renders only when this array is non-empty
- *  • projects: add real projects (see Project type); the Projects section
- *              renders only when this array is non-empty
  *  • skills:   trim or extend to what you actually use
  * ────────────────────────────────────────────────────────────────────────────
  */
@@ -56,7 +49,7 @@ export const site = {
   links: {
     email: "ann.n.nabil@gmail.com",
     github: "https://github.com/nabil0x",
-    linkedin: null, // TODO: paste your LinkedIn profile URL
+    linkedin: "https://www.linkedin.com/in/ann-naser-nabil",
     twitter: null, // TODO: paste your X/Twitter profile URL
   },
 
@@ -69,11 +62,42 @@ export const site = {
     { label: "Contact", href: "#contact" },
   ],
 
-  /* Stats bar — renders only when non-empty */
-  stats: [] as Stat[], // TODO: add honest numbers (see Stat type above)
+  /* Bento metric cards (#work) — two slots, fed by the bento grid in page.tsx */
+  stats: [
+    { figure: "15", label: "public repositories" },
+    { figure: "4", label: "NLP benchmarks & datasets" },
+  ] as Stat[],
 
-  /* Featured projects — renders only when non-empty */
-  projects: [] as Project[], // TODO: add real projects (see Project type above)
+  /* Featured projects — the Projects section renders only when non-empty */
+  projects: [
+    {
+      name: "FinFact-BD",
+      description:
+        "A benchmark for Bengali financial misinformation detection, accepted at the COLING 2026 FinNLP workshop.",
+      stack: ["Python", "Transformers", "Bangla NLP"],
+      href: "https://github.com/nabil0x/FinFact-BD",
+    },
+    {
+      name: "CB-SentiLex",
+      description:
+        "Bangladesh Bank monetary policy stance detection benchmark, built with a weak-supervision framework.",
+      stack: ["Python", "Weak supervision", "Bangla NLP"],
+      href: "https://github.com/nabil0x/CB-Sentilex-Bengali",
+    },
+    {
+      name: "RAG Playbook",
+      description:
+        "RAG from zero to advanced — a hands-on curriculum of 17 projects and a capstone, one pipeline with swappable components.",
+      stack: ["Jupyter", "RAG", "LLMs"],
+      href: "https://github.com/nabil0x/rag-playbook",
+    },
+    {
+      name: "Tracehouse",
+      description: "A local-first terminal intelligence platform.",
+      stack: ["Python", "Terminal", "Local-first"],
+      href: "https://github.com/nabil0x/tracehouse",
+    },
+  ] as Project[],
 
   /* Skill matrix — grouped for the tabbed presentation */
   skills: {

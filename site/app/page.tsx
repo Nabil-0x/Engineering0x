@@ -9,6 +9,7 @@ import { BentoCard } from "@/components/primitives/bento-card";
 import { PostCard, type Post } from "@/components/primitives/post-card";
 import { SectionHeader } from "@/components/primitives/section-header";
 import labGrid from "@/public/lab-grid.svg";
+import { site } from "@/config";
 
 const featuredPost: Post = {
   category: "Applied ML",
@@ -85,8 +86,14 @@ export default function Home() {
               title="Applied ML, end to end"
               description="From data cleaning to production inference, with the trade-offs written down."
             />
-            <BentoCard variant="metric" figure="12" caption="side projects shipped" />
-            <BentoCard variant="metric" figure="99.9%" caption="uptime across the lab stack" />
+            {site.stats.map((stat) => (
+              <BentoCard
+                key={stat.label}
+                variant="metric"
+                figure={stat.figure}
+                caption={stat.label}
+              />
+            ))}
           </div>
         </div>
       </section>
