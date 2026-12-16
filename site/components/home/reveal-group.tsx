@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useGSAP } from "@gsap/react";
 
-import { gsap, useReducedMotion } from "@/lib/gsap";
+import { reveal, useReducedMotion } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 
 export interface RevealGroupProps {
@@ -14,9 +14,10 @@ export interface RevealGroupProps {
 }
 
 /**
- * RevealGroup — client wrapper that staggers a scroll reveal across its direct
- * children (opacity + y only, container-triggered). Under reduced motion the
- * children render at their DOM default — fully readable, zero animation.
+ * RevealGroup — client wrapper that staggers the armed reveal (lib/gsap.ts)
+ * across its direct children: below-the-fold children rise into place, nothing
+ * is ever hidden. Under reduced motion the children render at their DOM
+ * default — fully readable, zero animation.
  */
 export function RevealGroup({ children, className, stagger = 0.08 }: RevealGroupProps) {
   const ref = React.useRef<HTMLDivElement>(null);
@@ -27,22 +28,7 @@ export function RevealGroup({ children, className, stagger = 0.08 }: RevealGroup
       if (reduced || !ref.current) return;
       const targets = Array.from(ref.current.children);
       if (targets.length === 0) return;
-      gsap.fromTo(
-        targets,
-        { opacity: 0, y: 24 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          ease: "power2.out",
-          stagger,
-          scrollTrigger: {
-            trigger: ref.current,
-            start: "top 85%",
-            toggleActions: "play none none none",
-          },
-        }
-      );
+      reveal(targets, { stagger });
     },
     { dependencies: [reduced, stagger], scope: ref }
   );

@@ -55,7 +55,7 @@ export function SocialLinks({ className }: { className?: string }) {
             href={link.href}
             aria-label={link.label}
             rel="me"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-text-tertiary transition-colors duration-200 hover:text-accent-primary"
+            className="inline-flex h-11 w-11 items-center justify-center text-text-tertiary transition-colors duration-200 hover:text-accent-primary"
           >
             <SocialGlyph icon={link.icon} />
           </a>

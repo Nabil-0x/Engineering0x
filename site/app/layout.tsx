@@ -1,16 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: {
@@ -22,19 +11,75 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://nabil.dev.bd"),
 };
 
+/**
+ * The shared Person entity (glyphsmith.dev/#person), the same block nabil.ami.bd
+ * carries, with only mainEntityOfPage pointing here; sameAs lists every other
+ * family site and profile.
+ */
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://glyphsmith.dev/#person",
+  name: "Ann Naser Nabil",
+  url: "https://glyphsmith.dev/",
+  mainEntityOfPage: "https://nabil.dev.bd/",
+  worksFor: {
+    "@type": "Organization",
+    "@id": "https://glyphsmith.dev/#org",
+    name: "Glyphsmith",
+    url: "https://glyphsmith.dev/",
+  },
+  sameAs: [
+    "https://glyphsmith.dev/",
+    "https://github.com/nabil0x",
+    "https://www.linkedin.com/in/ann-naser-nabil",
+    "https://scholar.google.com/citations?user=QtwobpUAAAAJ",
+    "https://orcid.org/0009-0006-3561-045X",
+    "https://x.com/ann_naser",
+    "https://huggingface.co/AnnNaserNabil",
+    "https://ann.iam.bd/",
+    "https://nabil.iam.bd/",
+    "https://nabil.ami.bd/",
+    "https://ubermensch.is-a.dev/",
+    "https://ann-naser-nabil.github.io/",
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-surface-primary text-text-primary`}
-      >
+    <html lang="en" data-gs-site="dev">
+      <head>
+        {/* Glyphsmith family kit (vendored in public/glyphsmith): tokens, fonts, shared components */}
+        <link
+          rel="preload"
+          href="/glyphsmith/fonts/chakra-petch-600.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/glyphsmith/fonts/inter-400.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        {/* eslint-disable-next-line @next/next/no-css-tags */}
+        <link rel="stylesheet" href="/glyphsmith/glyphsmith-family.css" />
+        <link rel="me" href="https://glyphsmith.dev/" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+      </head>
+      <body className="antialiased bg-surface-primary text-text-primary">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-surface-elevated focus:border focus:border-border-default focus:px-4 focus:py-2 focus:text-text-primary"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:bg-surface-elevated focus:border focus:border-border-default focus:px-4 focus:py-2 focus:text-text-primary"
         >
           Skip to content
         </a>

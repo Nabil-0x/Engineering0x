@@ -5,13 +5,16 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Menu, X } from "lucide-react";
 
 import { Button } from "@/components/primitives/button";
+import { Glyph } from "@/components/primitives/glyph";
 import { site } from "@/config";
+import { current } from "@/lib/family";
 
 const mailto = `mailto:${site.links.email}`;
 
 /**
- * Header — DESIGN.md §5.2. Sticky scrim (the single sanctioned blur), mono
- * brand with cyan caret, desktop links inline, mobile links in a Radix Dialog
+ * Header — DESIGN.md §5.2. Sticky scrim (the single sanctioned blur), the
+ * family lockup (gold S to glyphsmith.dev, the mono wordmark with its blue
+ * caret, the chapter mark CH. V · THE ENGINEERING), desktop links inline, mobile links in a Radix Dialog
  * sheet (focus-trapped, Escape closes, motion-reduce-safe translate
  * transitions). Nav links come from `site.nav` and resolve to sections that
  * exist on the page.
@@ -21,30 +24,44 @@ export function Header() {
 
   return (
     <nav className="sticky top-0 z-40 border-b border-border-subtle bg-surface-primary/90 backdrop-blur">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-8 px-4">
-        <a
-          href="#main"
-          aria-label="Ann Naser Nabil home"
-          className="font-mono text-sm text-text-primary"
-        >
-          {site.wordmark}
-          <span aria-hidden className="text-accent-primary">
-            {"\u258D"}
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4">
+        <div className="gs-lockup">
+          <a
+            className="gs-lockup__s"
+            href="https://glyphsmith.dev/"
+            rel="me"
+            aria-label="Glyphsmith: the hub and the last chapter"
+          >
+            <Glyph />
+          </a>
+          <a
+            href="#main"
+            aria-label="Ann Naser Nabil home"
+            className="gs-lockup__name inline-flex min-h-[44px] items-center font-mono text-sm text-text-primary"
+          >
+            {site.wordmark}
+            <span aria-hidden className="text-accent-primary">
+              {"\u258D"}
+            </span>
+          </a>
+          <span className="gs-chmark">
+            <b>Ch. {current.numeral}</b>
+            <span className="gs-chmark__t"> · {current.chapterTitle}</span>
           </span>
-        </a>
+        </div>
 
         {/* desktop */}
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-6 lg:flex">
           {site.nav.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="font-mono text-sm text-text-tertiary transition-colors duration-200 hover:text-text-primary"
+              className="inline-flex min-h-[44px] items-center font-mono text-sm text-text-tertiary transition-colors duration-200 hover:text-text-primary"
             >
               {link.label}
             </a>
           ))}
-          <Button asChild variant="secondary">
+          <Button asChild>
             <a href={mailto}>say hello</a>
           </Button>
         </div>
@@ -55,7 +72,7 @@ export function Header() {
             <button
               type="button"
               aria-label="Open menu"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-md text-text-primary transition-colors duration-200 hover:bg-surface-veil md:hidden"
+              className="inline-flex h-11 w-11 flex-none items-center justify-center text-text-primary transition-colors duration-200 hover:bg-surface-veil lg:hidden"
             >
               <Menu aria-hidden className="size-5" />
             </button>
@@ -76,7 +93,7 @@ export function Header() {
                   <button
                     type="button"
                     aria-label="Close menu"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-md text-text-primary transition-colors duration-200 hover:bg-surface-veil"
+                    className="inline-flex h-11 w-11 flex-none items-center justify-center text-text-primary transition-colors duration-200 hover:bg-surface-veil"
                   >
                     <X aria-hidden className="size-5" />
                   </button>
@@ -102,7 +119,7 @@ export function Header() {
               </nav>
 
               <div className="mt-auto pt-6">
-                <Button asChild variant="secondary" className="w-full">
+                <Button asChild className="w-full">
                   <a href={mailto}>say hello</a>
                 </Button>
               </div>

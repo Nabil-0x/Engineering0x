@@ -10,7 +10,7 @@ import { site } from "@/config";
  */
 export function About() {
   return (
-    <section id="about" className="py-32 md:py-48">
+    <section id="about" className="pt-[72px] md:pt-28">
       <div className="mx-auto max-w-6xl px-4">
         <SectionHeader
           overline="About"
@@ -18,17 +18,17 @@ export function About() {
           meta="What this site is, what it publishes, and why the goal is boring."
         />
         <div className="mt-12 flex max-w-2xl flex-col gap-6">
-          <p className="text-lg leading-[1.4] tracking-[-0.005em] text-text-secondary">
+          <p className="text-[1.0625rem] leading-[1.7] text-text-secondary">
             The open lab notebook of {site.name}, an {site.role}. Everything here
             is written where the work happens — at the same terminal, in the same repos, on the
             same infrastructure the lab runs on.
           </p>
-          <p className="text-lg leading-[1.4] tracking-[-0.005em] text-text-secondary">
+          <p className="text-[1.0625rem] leading-[1.7] text-text-secondary">
             What gets published is the transcript of work that actually ran: field notes from
             applied ML, post-mortems from production, and tutorials that show the whole path —
             trade-offs, dead ends and all.
           </p>
-          <p className="text-lg leading-[1.4] tracking-[-0.005em] text-text-secondary">
+          <p className="text-[1.0625rem] leading-[1.7] text-text-secondary">
             The philosophy is straightforward: boring is working. Databases, queues and services
             are engineered so that midnight pages never happen — the infrastructure is
             unremarkable on purpose.

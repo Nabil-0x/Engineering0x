@@ -16,8 +16,8 @@ export interface SectionHeaderProps {
 
 /**
  * SectionHeader — DESIGN.md §5.7. Overline + H2 + optional meta line.
- * Scrub reveal (opacity 0.1 -> 1, tied to scroll). Under reduced motion the
- * header stays at its DOM default (fully readable, zero animation).
+ * Armed reveal (lib/gsap.ts): a short rise when it scrolls in, never hidden.
+ * Under reduced motion the header stays at its DOM default (zero animation).
  */
 export function SectionHeader({
   overline,
@@ -32,7 +32,7 @@ export function SectionHeader({
   useGSAP(
     () => {
       if (reduced || !ref.current) return;
-      reveal(ref.current, { from: 0.1, to: 1, y: 0, scrub: true });
+      reveal(ref.current, { y: 16 });
     },
     { dependencies: [reduced], scope: ref }
   );
@@ -46,13 +46,13 @@ export function SectionHeader({
         className
       )}
     >
-      <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-accent-primary">
+      <p className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.16em] text-accent-primary">
         {overline}
       </p>
-      <h2 className="text-4xl leading-[1.15] tracking-[-0.01em] text-text-primary">
+      <h2 className="text-[clamp(1.6rem,1.2rem+1.4vw,2.3rem)] font-semibold leading-[1.1] tracking-[-0.005em] text-text-primary">
         {title}
       </h2>
-      {meta ? <p className="text-base text-text-tertiary">{meta}</p> : null}
+      {meta ? <p className="mt-1 text-base leading-[1.6] text-text-secondary">{meta}</p> : null}
     </header>
   );
 }

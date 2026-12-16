@@ -10,7 +10,7 @@ const navLinks = ["Work", "Writing", "About"];
 
 /**
  * Nav — DESIGN.md §5.2. Sticky scrim (the single sanctioned blur), mono brand
- * with cyan caret, desktop links inline, mobile links in a Radix Dialog sheet
+ * with blue caret, desktop links inline, mobile links in a Radix Dialog sheet
  * (focus-trapped, Escape closes). Links are placeholders for the showcase.
  */
 export function Nav() {
@@ -52,7 +52,7 @@ export function Nav() {
             <button
               type="button"
               aria-label="Open menu"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-md text-text-primary transition-colors duration-200 hover:bg-surface-veil md:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center text-text-primary transition-colors duration-200 hover:bg-surface-veil md:hidden"
             >
               <Menu aria-hidden className="size-5" />
             </button>
@@ -73,7 +73,7 @@ export function Nav() {
                   <button
                     type="button"
                     aria-label="Close menu"
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-md text-text-primary transition-colors duration-200 hover:bg-surface-veil"
+                    className="inline-flex h-11 w-11 items-center justify-center text-text-primary transition-colors duration-200 hover:bg-surface-veil"
                   >
                     <X aria-hidden className="size-5" />
                   </button>

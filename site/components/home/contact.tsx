@@ -9,7 +9,7 @@ import { SocialLinks } from "./social-links";
  */
 export function Contact() {
   return (
-    <section id="contact" className="py-32 md:py-48">
+    <section id="contact" className="py-[72px] md:py-28">
       <div className="mx-auto max-w-6xl px-4">
         <SectionHeader
           overline="Contact"

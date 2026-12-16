@@ -5,19 +5,19 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /**
- * Button — DESIGN.md §5.3.
- * Primary text `#04121A` is the sanctioned on-accent ink from §5.3 (dark text
- * on cyan); every other color references a globals.css token.
+ * Button — DESIGN.md §5.3, drawn with the family kit's buttons (.gs-btn):
+ * chamfered, 44px tall. Primary = hot (blue temper fill, night text);
+ * secondary = cold (night plate with a hairline). Ghost stays a text button.
  */
 const buttonVariants = cva(
-  "inline-flex h-11 min-h-[44px] items-center justify-center gap-2 rounded-full px-4 py-2 text-base font-medium select-none transition duration-150 ease-out active:translate-y-[1px] disabled:pointer-events-none disabled:opacity-40",
+  "select-none active:translate-y-[1px] disabled:pointer-events-none disabled:opacity-40",
   {
     variants: {
       variant: {
-        primary: "bg-accent-primary text-[#04121A] hover:brightness-110",
-        secondary:
-          "border border-border-default bg-surface-elevated text-text-primary hover:brightness-110",
-        ghost: "text-text-primary hover:underline underline-offset-4",
+        primary: "gs-btn gs-btn--hot",
+        secondary: "gs-btn gs-btn--cold",
+        ghost:
+          "inline-flex min-h-[44px] items-center gap-2 px-4 text-base font-medium text-text-primary hover:underline underline-offset-4",
       },
     },
     defaultVariants: {
@@ -47,7 +47,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       >
         {loading ? (
           <span className="font-mono animate-pulse" aria-hidden>
-            {"\u2026"}
+            {"…"}
           </span>
         ) : (
           children

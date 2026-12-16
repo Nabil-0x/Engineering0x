@@ -8,29 +8,30 @@
 :root {
   color-scheme: dark;
 
-  /* ---- DESIGN.md §2 Color ---- */
-  --surface-primary: #0b0e14;
-  --surface-secondary: #10151e;
-  --surface-elevated: #161c28;
-  --surface-veil: rgba(255, 255, 255, 0.04);
-  --text-primary: #faf9f6;
-  --text-secondary: #aeaeab;
-  --text-tertiary: #868584;
-  --border-default: rgba(226, 226, 226, 0.35);
-  --border-subtle: rgba(226, 226, 226, 0.12);
-  --accent-primary: #22d3ee;
-  --accent-hover: #67e8f9;
-  --accent-ink: #8b5cf6;
-  --status-success: #34d399;
-  --status-warning: #fbbf24;
+  /* ---- DESIGN.md §2 Color: the Glyphsmith family tokens (public/glyphsmith/glyphsmith-family.css),
+     with this workshop's temper, blue. ---- */
+  --surface-primary: var(--gs-night);
+  --surface-secondary: var(--gs-night-2);
+  --surface-elevated: var(--gs-night-3);
+  --surface-veil: rgb(237 231 218 / 0.03);
+  --text-primary: var(--gs-ash);
+  --text-secondary: var(--gs-ash-2);
+  --text-tertiary: var(--gs-steel);
+  --border-default: rgb(237 231 218 / 0.22);
+  --border-subtle: var(--gs-hairline);
+  --accent-primary: var(--gs-t-blue);
+  --accent-hover: #b4c6ec;
+  --accent-ink: var(--gs-t-purple);
+  --status-success: var(--gs-t-blue);
+  --status-warning: #ff9a4a;
   --status-error: #f87171;
-  --status-info: #22d3ee;
-  --grid-line: rgba(34, 211, 238, 0.08);
-  --syntax-keyword: #22d3ee;
+  --status-info: var(--gs-t-blue);
+  --grid-line: rgb(141 166 219 / 0.06);
+  --syntax-keyword: var(--gs-t-blue);
   --syntax-string: #a5b4fc;
-  --syntax-number: #fbbf24;
-  --syntax-comment: #64748b;
-  --syntax-fn: #faf9f6;
+  --syntax-number: var(--gs-hot);
+  --syntax-comment: var(--gs-steel);
+  --syntax-fn: var(--gs-ash);
 
   /* ---- DESIGN.md §4 Spacing (4px base) ---- */
   --space-1: 4px;
@@ -72,26 +73,27 @@
   --color-syntax-number: var(--syntax-number);
   --color-syntax-comment: var(--syntax-comment);
   --color-syntax-fn: var(--syntax-fn);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--gs-body);
+  --font-mono: var(--gs-mono);
+  --font-display: var(--gs-display);
 }
 
 body {
   background: var(--surface-primary);
   color: var(--text-primary);
-  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--gs-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
   background: var(--accent-primary);
-  color: #04121a;
+  color: var(--gs-night);
 }
 
 :focus-visible {
   outline: 2px solid var(--accent-primary);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 /* Faint engineering grid — hero/terminal backdrop only */
@@ -99,4 +101,114 @@ body {
   background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+/* ---- Family type roles (family-redesign §1.2): Chakra Petch for headings ---- */
+h1,
+h2,
+h3 {
+  font-family: var(--gs-display);
+}
+
+/* ---- Site layer over the kit components ----
+ * The kit's rules are unlayered, so they beat Tailwind utilities on the same
+ * property; these compound selectors set the layout the bench needs. */
+.gs-plate.bench-plate {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+:root {
+  --gs-foot-max: 1152px; /* max-w-6xl, the page's content width */
+}
+
+/* Skill tabs: wide stamps, 44px touch target, active = blue fill */
+.gs-stamp.bench-tab {
+  height: 44px;
+  padding: 0 16px;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 0;
+  color: var(--gs-ash-2);
+  box-shadow: inset 0 0 0 1px var(--gs-hairline);
+}
+.gs-stamp.bench-tab:hover {
+  color: var(--gs-ash);
+  box-shadow: inset 0 0 0 1px var(--gs-accent-line);
+}
+.gs-stamp.bench-tab[aria-selected="true"] {
+  color: var(--gs-accent-ink);
+  background: var(--gs-accent);
+  box-shadow: none;
+}
+
+/* Tags as stamps: a quieter text weight for long labels */
+.gs-stamp.bench-tag {
+  height: 28px;
+  font: 500 0.68rem/1 var(--gs-mono);
+  letter-spacing: 0.02em;
+}
+
+/* ---- The bench log (hero terminal) ---- */
+.bench-term {
+  --rivet: var(--gs-steel);
+}
+.bench-rivet {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rivet);
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.35);
+  opacity: 0.8;
+}
+.bench-log {
+  display: grid;
+  grid-template-columns: 6.6em minmax(0, 14em) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  min-height: 1.75em;
+}
+.bench-log .gs-pill {
+  justify-self: start;
+  min-width: 6.6em;
+  text-align: center;
+  box-sizing: border-box;
+}
+.bench-log__name {
+  color: var(--gs-ash);
+}
+.bench-log__note {
+  color: var(--gs-steel);
+}
+@media (max-width: 620px) {
+  .bench-log {
+    grid-template-columns: 6.6em minmax(0, 1fr);
+    row-gap: 2px;
+    padding: 4px 0;
+  }
+  .bench-log__note {
+    grid-column: 2;
+  }
+}
+.bench-log__open {
+  color: var(--gs-accent);
+  text-decoration: underline 1px var(--gs-accent-line);
+  text-underline-offset: 0.22em;
+}
+.bench-log__open:hover {
+  text-decoration: underline 2px var(--gs-accent);
+}
+
+/* Reduced motion: content in its final state on first paint */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

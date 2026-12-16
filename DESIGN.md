@@ -13,74 +13,70 @@
 
 ## 1. Atmosphere & Identity
 
-A personal lab bench in a dark server room — one workstation lit against the void. The page boots like the machine it documents: a CRT terminal window flickers to life and types the intro, then the site unfolds in calm, magazine-paced chapters. Warm parchment text on a cool near-black canvas keeps it readable and human (warp's lesson: warm text, not pure white, so the dark never feels cold). Cyan is reserved — it appears only where the machine is *alive*: the caret, links, focus, the single primary action. The rest of the palette stays near-monochrome so the rare cyan moments carry real signal.
+A personal lab bench in a dark server room — one workstation lit against the void. The page boots like the machine it documents: a CRT terminal window flickers to life and types the intro, then the site unfolds in calm, magazine-paced chapters. Warm parchment text on a cool near-black canvas keeps it readable and human (warp's lesson: warm text, not pure white, so the dark never feels cold). Blue temper (`#8DA6DB`, the family's colour for working tools) is reserved — it appears only where the machine is *alive*: the caret, links, focus, the primary action, status. The rest of the palette stays near-monochrome so the rare blue moments carry real signal. The site is Chapter V of the Glyphsmith family: the header carries the family lockup (gold S, wordmark, `CH. V · THE ENGINEERING`), the hero carries the chapter's opening line, and the page ends with the chapter handoff (IV ← → VI) and the hallmark footer with the story map.
 
-The signature is **the booting terminal window**: chrome dots, a mono title bar, typed lines with a blinking block caret, a faint scanline and a soft phosphor edge — the one element allowed to glow. Everything else rests flat, separated by tonal shifts and semi-transparent borders (warp: borders, not shadows). Feels like: a senior engineer's clean workspace — dense with craft, generous with space, zero noise.
+The signature is **the bench log**: the booting terminal window (a family plate with three steel rivets, a mono title bar, typed commands with a blinking block caret, a faint scanline) that ends by printing `$ bench --log`, one line per project and post from `config.ts` with its heat pill, then `$ open glyphsmith.dev`. Everything else rests flat, separated by tonal shifts and semi-transparent borders (warp: borders, not shadows). Feels like: a senior engineer's clean workspace — dense with craft, generous with space, zero noise.
 
 ## 2. Color
 
+This site is **Chapter V · The engineering** of the Glyphsmith family ("the bench"). Its colours come from the family kit, vendored at `site/public/glyphsmith/glyphsmith-family.css` (canonical source: the glyphsmith repo, `docs/family-kit/`; edit there and re-copy, never fork). `<html data-gs-site="dev">` selects this workshop's temper, **blue `#8DA6DB`**. The site tokens in `site/app/globals.css` map onto the family tokens; components reference the site tokens only.
+
 ### Palette
 
-| Role | Token | Dark | Usage |
-|------|-------|------|-------|
-| Surface/primary | `--surface-primary` | `#0B0E14` | Main background (cool navy-black; devv-ai-family) |
-| Surface/secondary | `--surface-secondary` | `#10151E` | Cards, panels (tonal shift) |
-| Surface/elevated | `--surface-elevated` | `#161C28` | Modals, popovers, terminal body |
-| Surface/veil | `--surface-veil` | `rgba(255,255,255,0.04)` | Frosted surface differentiation (warp) |
-| Text/primary | `--text-primary` | `#FAF9F6` | Headlines, body — warm parchment, never pure white |
-| Text/secondary | `--text-secondary` | `#AEAEAB` | Body paragraphs, descriptions (warp ash) |
-| Text/tertiary | `--text-tertiary` | `#868584` | Captions, labels, muted info (warp stone) |
-| Border/default | `--border-default` | `rgba(226,226,226,0.35)` | Mist border: cards, dividers (warp) |
-| Border/subtle | `--border-subtle` | `rgba(226,226,226,0.12)` | Soft separations |
-| Accent/primary | `--accent-primary` | `#22D3EE` | **Interactive only**: links, caret, focus rings, single primary CTA |
-| Accent/hover | `--accent-hover` | `#67E8F9` | Hover state of accent elements |
-| Accent/ink | `--accent-ink` | `#8B5CF6` | **Rare semantic ink**: AI/model labels, model-name tags, AI code keywords only |
-| Status/success | `--status-success` | `#34D399` | Confirmations (deploy green) |
-| Status/warning | `--status-warning` | `#FBBF24` | Cautions |
-| Status/error | `--status-error` | `#F87171` | Errors, destructive |
-| Status/info | `--status-info` | `#22D3EE` | Informational |
-| Grid/line | `--grid-line` | `rgba(34,211,238,0.08)` | Faint engineering grid in hero/terminal backdrop |
-| Syntax/keyword | `--syntax-keyword` | `#22D3EE` | Terminal code: keywords |
-| Syntax/string | `--syntax-string` | `#A5B4FC` | Terminal code: strings |
-| Syntax/number | `--syntax-number` | `#FBBF24` | Terminal code: numbers |
-| Syntax/comment | `--syntax-comment` | `#64748B` | Terminal code: comments |
-| Syntax/fn | `--syntax-fn` | `#FAF9F6` | Terminal code: functions |
+| Role | Token | Value | Usage |
+|------|-------|-------|-------|
+| Surface/primary | `--surface-primary` | `var(--gs-night)` `#141720` | Main background (the family night) |
+| Surface/secondary | `--surface-secondary` | `var(--gs-night-2)` `#1B1F2A` | Plates (cards, panels, terminal) |
+| Surface/elevated | `--surface-elevated` | `var(--gs-night-3)` `#262B38` | Mobile sheet, plate hover |
+| Surface/veil | `--surface-veil` | `rgb(237 231 218 / .03)` | Hover wash on icon buttons |
+| Text/primary | `--text-primary` | `var(--gs-ash)` `#EDE7DA` | Headlines, body |
+| Text/secondary | `--text-secondary` | `var(--gs-ash-2)` (ash at .78) | Paragraphs, descriptions |
+| Text/tertiary | `--text-tertiary` | `var(--gs-steel)` `#8A90A0` | Captions, labels; the floor for any text (5.6:1) |
+| Border/default | `--border-default` | `rgb(237 231 218 / .22)` | Containment where a plate is not used |
+| Border/subtle | `--border-subtle` | `var(--gs-hairline)` | Header rule, dividers |
+| Accent/primary | `--accent-primary` | `var(--gs-t-blue)` `#8DA6DB` | The temper: links, caret, focus, kickers, hot buttons, stat figures |
+| Accent/hover | `--accent-hover` | `#B4C6EC` | Hover of accent elements |
+| Accent/ink | `--accent-ink` | `var(--gs-t-purple)` `#B98BC6` | Rare semantic ink (AI labels) |
+| Status/success | `--status-success` | `var(--gs-t-blue)` | The availability dot |
+| Status/warning | `--status-warning` | `#FF9A4A` | Cautions (heat orange) |
+| Status/error | `--status-error` | `#F87171` | Errors |
+| Grid/line | `--grid-line` | `rgb(141 166 219 / .06)` | Faint engineering grid behind the hero |
+| Syntax/keyword | `--syntax-keyword` | `var(--gs-t-blue)` | Code: keywords |
+| Syntax/number | `--syntax-number` | `var(--gs-hot)` `#FFC15A` | Code: numbers |
+| Syntax/comment | `--syntax-comment` | `var(--gs-steel)` | Code: comments |
+
+**Heat** (family vocabulary, the only way status is shown): `cold` (hollow steel), `heating` (orange, dashed, shimmer), `forged` (solid blue temper). `heatOf()` in `site/lib/heat.ts` maps status text to heat with the family regex. The gold S (`--gs-gold`) belongs to the hub and is used only for the glyph.
 
 ### Rules
-- Surface hierarchy via tonal shift + 0.04 veil overlays; borders only for containment. No shadows, no glassmorphism.
-- **Accent is used ONLY for interactive elements and live machine states (caret, cursor, focus). Never decorative.**
-- `--accent-ink` violet: 5% of the UI at most. If a screen has more violet than cyan, it is wrong.
-- Never introduce a color not in this table. Extend the table first.
+- Surfaces are family plates (`.gs-plate`: night-2, chamfered corners, hairline). No rounded glass cards, no gradients, no glows except heat markers.
+- The blue temper marks what is live or interactive; it is never decoration.
+- Never introduce a colour outside the family tokens. Extend the kit first.
+- Text contrast ≥ 4.5:1: `--gs-steel` is the lowest text colour allowed on night.
 
 ## 3. Typography
 
-### Font Stack
-- **Primary**: Geist (variable, weight 400–500 only — never 700+). Fallback: `system-ui, -apple-system, sans-serif`.
-- **Mono**: Geist Mono. Fallback: `ui-monospace, SFMono-Regular, Menlo, monospace`.
-- Two families max. No serif. gpt-tasteskill bans Inter; warp bans bold.
+### Font Stack (family kit, self-hosted in `public/glyphsmith/fonts/`)
+- **Display**: Chakra Petch 600/700 — every heading (h1–h3) and stat figure.
+- **Body**: Inter 400/500/600.
+- **Mono**: JetBrains Mono 400/500 — the wordmark, terminal, kickers, labels, dates, tags.
+- No Google Fonts, no next/font. Only Chakra Petch 600 and Inter 400 are preloaded.
 
-### Scale
+### Scale (family roles)
 
-| Level | Size | Weight | Line Height | Tracking | Usage |
-|-------|------|--------|-------------|----------|-------|
-| Display | `clamp(3rem, 5vw, 5.5rem)` | 400 | 1.0 | -0.02em | Hero H1 — 2–3 lines max, ultra-wide container |
-| H1 | 56px / 3.5rem | 400 | 1.1 | -0.015em | Page titles |
-| H2 | 40px / 2.5rem | 400 | 1.15 | -0.01em | Section headers (warp feature heading) |
-| H3 | 24px / 1.5rem | 500 | 1.2 | 0 | Card titles, emphasized intros |
-| Body/lg | 20px / 1.25rem | 400 | 1.4 | -0.005em | Lead paragraphs |
-| Body | 18px / 1.125rem | 400 | 1.5 | 0 | Default text (warp body) |
-| Body/sm | 16px / 1rem | 400 | 1.5 | 0 | Secondary info, nav links |
-| Caption | 14px / 0.875rem | 400 | 1.4 | 0.02em | Metadata, captions |
-| Overline | 12px / 0.75rem | 400 | 1.3 | 0.12em | Editorial category labels — **uppercase** |
-| Micro | 11px / 0.6875rem | 400 | 1.3 | 0 | Terminal-only smallest text (never body) |
-| Code | 16px / 1rem | 400 | 1.5 | 0 | Terminal, inline code, syntax — Geist Mono |
+| Role | Size | Font | Usage |
+|------|------|------|-------|
+| Page title | `clamp(2.2rem, 1.4rem + 3vw, 3.6rem)` / 1.05 | Chakra Petch 700 | Hero h1 (one per page) |
+| Section h2 | `clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem)` / 1.1 | Chakra Petch 600 | Section headers |
+| Item title | 1.12rem (1.25–1.5rem on desktop for posts and projects) / 1.3 | Chakra Petch 600 | Card titles |
+| Stat figure | 2.2rem | Chakra Petch 700, blue | Bento metrics |
+| Body | 1rem–1.0625rem / 1.7 | Inter 400 | Paragraphs |
+| Small | .82rem | Inter 400 | Footer, handoff lines |
+| Data label | .62–.68rem, uppercase, `.12–.16em` | JetBrains Mono 500 | Kickers, overlines, dates, pills |
+| Terminal | .8rem (390px) – .875rem | JetBrains Mono 400 | The bench log |
 
 ### Rules
-- **Regular-weight dominance**: 400 everywhere by default; 500 only for emphasis (card titles, buttons, active nav). No 700 anywhere.
-- Overline labels: uppercase transform + 0.12em tracking. These replace cheap meta-labels ("SECTION 01" banned) — they carry real taxonomy (topic, category, date).
-- Body text never below 14px outside terminal chrome.
-- Headings wrapping 4+ lines are a failure — widen the container, shrink via `clamp()`. Hero is hard-capped at 3 lines (gpt-tasteskill iron rule).
-- Inline code and keys render in Geist Mono at 0.9em of surrounding text.
+- No text under .6rem. Kickers carry real taxonomy (Work, About, Skills…).
+- Headings wrapping 4+ lines are a failure; the hero is capped at 3 lines.
 
 ## 4. Spacing & Layout
 
@@ -120,45 +116,45 @@ All spacing derives from a base of **4px**.
 ## 5. Components
 
 ### 5.1 TerminalWindow — *the signature*
-- **Structure**: `div.terminal` → chrome bar (3 dots: `#F87171 / #FBBF24 / #34D399`, mono title like `engineering0x — zsh`), body `pre/div` with mono content, optional footer status line.
+- **Structure**: `.gs-plate` → chrome bar (three 6px steel rivets, mono title `~/ann-naser-nabil — zsh`), body with mono content, the bench log (`.gs-pill` heat + name in ash + note in steel; no pill when no status is known), the `$ open glyphsmith.dev` link line, optional footer status line.
 - **Variants**: boot (typed intro sequence), code (static syntax block), metric (live-ish status lines).
-- **Spacing**: `--space-6` body padding; chrome height `--space-8`; radius 12px.
+- **Spacing**: `--space-6` body padding (12px at 390px, where log notes wrap under the name); chrome height `--space-8`; chamfered plate corners.
 - **States**: default; `is-typing` (caret blinks); focus-within (border → `--accent-primary`); reduced-motion (no caret blink, content revealed statically).
 - **Accessibility**: content is real text (never image); caret is decorative (`aria-hidden`); scanline is `pointer-events-none` + 2% opacity so it never harms readability; typed text readable by AT (announce via `aria-live="polite"` only for the boot block, then static).
-- **Motion**: boot = typewriter (GSAP timeline, ~60ms/char, ends with blinking block caret); glow = soft `box-shadow` phosphor edge on the window only — the single sanctioned glow in the system.
+- **Motion**: boot = typewriter (GSAP timeline: commands type ~30ms/char, output and log lines print whole, ends with blinking block caret). No glow. Reduced motion prints everything at once.
 - **Layout**: full-width within `max-w-4xl`; centered below hero headline.
 
 ### 5.2 Nav
 - **Structure**: sticky top bar → brand (mono `~/engineering0x` + caret glyph) left, links right, CTA pill at end.
 - **Variants**: desktop split (links inline), mobile (collapsed → simple sheet).
 - **Spacing**: height `--space-16`; link gap `--space-8`; backdrop `--surface-primary` at 92% + `backdrop-blur` (only sanctioned blur — nav scrim, not glass cards).
-- **States**: link default `--text-tertiary` → hover/active `--text-primary`; active page gets cyan underline offset; focus ring visible.
+- **States**: link default `--text-tertiary` → hover/active `--text-primary`; active page gets blue underline offset; focus ring visible.
 - **Accessibility**: full keyboard; skip-to-content link first tab stop; mobile sheet focus-trapped.
 - **Motion**: underline slide-in on hover (transform only); sheet slides via transform.
 - **Layout**: shell row; sticky with scroll owner = document.
 
 ### 5.3 Button
 - **Structure**: `<button>`/`<Link>` with label.
-- **Variants**: primary (fill `--accent-primary`, text `#04121A` — the one loud element), secondary (dark pill `--surface-elevated`, border mist, text `--text-primary`), ghost (text only, underline on hover).
-- **Spacing**: pill 50px radius, `--space-4` horizontal / `--space-2` vertical padding; icon gap `--space-2`.
-- **States**: default, hover (brightness/opacity shift — never dramatic), active (translateY 1px), focus (2px cyan ring offset), disabled (40% opacity, no pointer), loading (label → `…` with mono pulse), empty/error (not applicable to buttons — forms use Tag/input).
-- **Accessibility**: min touch target 44px; contrast — primary cyan on dark ≈ 10:1.
+- **Variants**: primary = `.gs-btn--hot` (blue temper fill, night text — the one loud element), secondary = `.gs-btn--cold` (night plate, hairline), ghost (text only, underline on hover).
+- **Spacing**: chamfered `--gs-cut` corners (no pill), 44px tall, 20px horizontal padding; icon gap `--space-2`.
+- **States**: default, hover (brightness/opacity shift — never dramatic), active (translateY 1px), focus (2px blue ring, drawn inset on chamfered shapes), disabled (40% opacity, no pointer), loading (label → `…` with mono pulse), empty/error (not applicable to buttons — forms use Tag/input).
+- **Accessibility**: min touch target 44px; contrast — night text on blue ≈ 7:1.
 - **Motion**: press = 100ms ease-out scale 0.98; no layout animation.
 - **Layout**: cluster (inline-flex, gap `--space-3`).
 
 ### 5.4 BentoCard
-- **Structure**: grid cell → optional inline image slot (grayscale, contrast-125), mono overline, H3 title, body/sm text, optional footer meta row.
+- **Structure**: `.gs-plate` grid cell → optional inline image slot (the lab-grid drawing in family colours), mono overline, H3 title, body text, optional footer meta row; metric cells show the figure in Chakra Petch 700 2.2rem blue.
 - **Variants**: image-led (2×2), typography-led (2×1), metric-led (1×1 with mono figure).
-- **Spacing**: padding `--space-6`; radius 12px; background `--surface-secondary` + `--surface-veil`; border mist.
-- **States**: default; hover (inner media `scale-105` 700ms ease-out inside `overflow-hidden`, border → `rgba(226,226,226,0.5)`); focus (keyboard: 2px cyan ring); empty (never render a cell without content — grids are gapless by construction).
+- **Spacing**: padding `--space-6`; chamfered plate corners; background `--surface-secondary`; hairline.
+- **States**: default; hover (inner media `scale-105` 700ms ease-out inside `overflow-hidden`, no border change); focus (keyboard: 2px blue ring); empty (never render a cell without content — grids are gapless by construction).
 - **Accessibility**: cards are links or `article`; media has alt text.
-- **Motion**: media scale on hover (transform only); entrance = 600ms fade+rise via GSAP stagger.
+- **Motion**: media scale on hover (transform only); entrance = armed rise (below-the-fold only, never hidden).
 - **Layout**: bento grid primitive, `grid-flow-dense`, interlocking spans, zero dead cells.
 
 ### 5.5 Tag
-- **Structure**: mono pill → dot + label.
-- **Variants**: tech (dot `--accent-primary`), ai (dot `--accent-ink` — violet usage lives here), status (dot success/warning/error), neutral.
-- **Spacing**: 6px radius, `--space-2` padding, gap `--space-1`.
+- **Structure**: family wide stamp (`.gs-stamp--wide`, chamfered, blue label) for tech/ai/neutral; status tags on posts are heat pills (`.gs-pill`, heat from `heatOf()`); the hero availability badge is a mono label with a status dot.
+- **Variants**: tech, ai, neutral (stamps), status (pill or availability badge).
+- **Spacing**: stamp 28px tall, 12px horizontal padding.
 - **States**: default; hover (bg veil); focus ring; disabled N/A.
 - **Accessibility**: meaningful label text; dot is decorative.
 - **Motion**: none.
@@ -167,19 +163,19 @@ All spacing derives from a base of **4px**.
 ### 5.6 PostCard
 - **Structure**: article → overline (category + date), H3 title, body/sm excerpt, tag row, "read" link with mono arrow.
 - **Variants**: featured (larger, spans 2 cols in list), standard.
-- **Spacing**: `--space-6` padding, 12px radius, mist border.
+- **Spacing**: `--space-6` padding, `.gs-plate` (chamfered corners, hairline; hover warms to the accent line).
 - **States**: default; hover (title → `--accent-primary`, arrow slides 4px); focus ring; loading N/A (static SSG); empty (list never empty — archive falls back to "no posts yet" neutral card).
 - **Accessibility**: whole card clickable via stretched link; date machine-readable.
 - **Motion**: hover arrow slide (transform only); entrance stagger.
 - **Layout**: stack of cards; featured variant spans wider.
 
 ### 5.7 SectionHeader
-- **Structure**: overline label (mono, uppercase, `--text-tertiary`) → H2 → optional meta line.
+- **Structure**: overline label (mono, uppercase, blue) → H2 (Chakra Petch 600) → optional meta line.
 - **Variants**: standard (left), centered (used once, manifesto).
 - **Spacing**: `--space-6` below header block.
 - **States**: N/A (static).
 - **Accessibility**: header landmark; overline precedes heading in DOM order.
-- **Motion**: overline + heading scrub-reveal (opacity 0.1 → 1, GSAP scrub — gpt-tasteskill).
+- **Motion**: armed rise (16px, once) only when below the fold at mount; never hidden by opacity (family rule 1.4.2 — the old 0.1-opacity scrub left the bento header at 10% in full-page captures).
 - **Layout**: stack; narrow container (`max-w-2xl`) for manifestos.
 
 ### 5.8 CodeBlock (Shiki)
@@ -206,7 +202,7 @@ All spacing derives from a base of **4px**.
 
 ### Engine
 - **GSAP (`@gsap/react` + `ScrollTrigger`) is the motion engine** — supersedes PLAN.md's Framer Motion note (Layer A mandate: real ScrollTrigger pinning/scrubbing/stacking). Framer Motion not installed.
-- Mandated patterns (gpt-tasteskill): pinned section title left + gallery scrolls right; scrubbing word-reveal (opacity 0.1 → 1.0); card stacking on scroll; media `group-hover:scale-105 transition-transform duration-700 ease-out` inside `overflow-hidden`; image scale 0.8 → 1.0 into view, fade to 0.2 out.
+- Mandated patterns (gpt-tasteskill): pinned section title left + gallery scrolls right; card stacking on scroll; media `group-hover:scale-105 transition-transform duration-700 ease-out` inside `overflow-hidden`; image scale 0.8 → 1.0 into view, fade to 0.2 out.
 - Only animate `transform` and `opacity`. Never layout properties.
 - Scroll-triggered effects use ScrollTrigger (which observes scroll position); all entrance effects respect `prefers-reduced-motion`.
 - Every interactive element has hover + active + focus states.
@@ -233,8 +229,8 @@ No shadows, no glassmorphism, no decorative gradients. Depth is communicated by:
 ## 8. Accessibility Constraints & Accepted Debt
 
 ### Constraints
-- WCAG target **2.2 AA**: contrast floor 4.5:1 body / 3:1 large text. Verified: parchment `#FAF9F6` on `#0B0E14` ≈ 15:1; cyan `#22D3EE` on `#0B0E14` ≈ 10:1; tertiary `#868584` on `#0B0E14` ≈ 5.3:1 — all pass.
-- Visible focus on every interactive element (2px cyan ring, offset).
+- WCAG target **2.2 AA**: contrast floor 4.5:1 body / 3:1 large text. Verified: ash `#EDE7DA` on `#141720` ≈ 14:1; blue `#8DA6DB` on `#141720` ≈ 7:1; steel `#8A90A0` on `#141720` ≈ 5.6:1 — all pass.
+- Visible focus on every interactive element (2px blue ring, offset 3px).
 - Full keyboard reachability; skip-to-content link first; focus-trapped mobile nav.
 - `prefers-reduced-motion` respected (Section 6).
 - Typewriter boot content: static text present in DOM; animation is progressive enhancement.

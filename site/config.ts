@@ -16,6 +16,14 @@ export type Project = {
   description: string;
   stack: string[];
   href?: string;
+  /**
+   * Status for the hero's bench log, set only from a fact already on the page
+   * (heat via heatOf() in lib/heat.ts). Leave it out when unknown: the log then
+   * prints the line without a heat pill rather than invent one.
+   */
+  status?: string;
+  /** Short note for the bench log line. */
+  logNote?: string;
 };
 
 export type Stat = {
@@ -78,6 +86,8 @@ export const site = {
         "A benchmark for Bengali financial misinformation detection, accepted at the COLING 2026 FinNLP workshop.",
       stack: ["Python", "Transformers", "Bangla NLP"],
       href: "https://github.com/nabil0x/FinFact-BD",
+      status: "accepted", // "accepted at the COLING 2026 FinNLP workshop"
+      logNote: "COLING 2026 FinNLP workshop",
     },
     {
       name: "CB-SentiLex",
@@ -85,6 +95,8 @@ export const site = {
         "Bangladesh Bank monetary policy stance detection benchmark, built with a weak-supervision framework.",
       stack: ["Python", "Weak supervision", "Bangla NLP"],
       href: "https://github.com/nabil0x/CB-Sentilex-Bengali",
+      status: "released", // "released with a DOI" (Writing)
+      logNote: "benchmark + DOI",
     },
     {
       name: "RAG Playbook",
@@ -92,12 +104,14 @@ export const site = {
         "A hands-on RAG portfolio: 34 project cards and 10 concept tracks — every lab swaps one pipeline component and measures what changed.",
       stack: ["Jupyter", "RAG", "LLMs"],
       href: "https://github.com/nabil0x/rag-playbook",
+      logNote: "34 project cards · 10 concept tracks",
     },
     {
       name: "Tracehouse",
       description: "A local-first terminal intelligence platform.",
       stack: ["Python", "Terminal", "Local-first"],
       href: "https://github.com/nabil0x/tracehouse",
+      logNote: "local-first terminal platform",
     },
   ] as Project[],
 
@@ -116,6 +130,8 @@ export const site = {
         { label: "published", variant: "status", status: "success" },
       ],
       href: "https://github.com/nabil0x/beni-multilingual",
+      status: "published", // tagged "published"
+      logNote: "522K articles · 10 languages",
     },
     {
       category: "Research",
@@ -154,6 +170,17 @@ export const site = {
     systems: ["Docker", "GitHub Actions", "Linux", "CI/CD"],
   },
 } as const;
+
+/**
+ * The bench log: one line per project, then each post whose link is not
+ * already a project's (so a repo is logged once). Read by the hero terminal.
+ */
+export const benchLog = [
+  ...site.projects.map((p) => ({ name: p.name, note: p.logNote, status: p.status })),
+  ...site.posts
+    .filter((post) => !site.projects.some((p) => p.href === post.href))
+    .map((post) => ({ name: post.title.split(":")[0], note: post.logNote, status: post.status })),
+];
 
 /** Socials actually rendered = non-null links, in this order. */
 export const socials: SocialLink[] = [

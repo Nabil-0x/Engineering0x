@@ -33,47 +33,36 @@ export function useReducedMotion(): boolean {
 }
 
 export interface RevealOptions {
-  /** Starting opacity, default 0. */
-  from?: number;
-  /** Ending opacity, default 1. */
-  to?: number;
-  /** Vertical travel in px, default 24. Pass 0 for opacity-only reveals. */
+  /** Vertical travel in px, default 24. */
   y?: number;
-  /** ScrollTrigger start string, default "top 85%". */
-  start?: string;
-  /** Tie the tween to scroll (scrub). */
-  scrub?: boolean;
   /** Stagger between targets, seconds. */
   stagger?: number;
-  /** Duration in seconds, default 0.6 (ignored when scrub). */
+  /** Duration in seconds, default 0.6. */
   duration?: number;
 }
 
 /**
- * Small scroll reveal: opacity from->to (+ optional rise), either scrubbed to
- * scroll position or played once on enter. Only transforms opacity and y.
+ * Armed reveal (family rule 1.4.2: content is never hidden waiting for JS).
+ *
+ * Only targets that are below the viewport when this runs are "armed", and the
+ * armed state never hides them: it is a 24px offset, not an opacity. They
+ * settle into place once when they scroll in. Targets already in view, SSR, no
+ * JS and reduced motion (callers skip this) all get the finished state, and a
+ * full-page capture shows every section at full strength. This replaces the
+ * old scrubbed 10%-opacity header reveal.
  */
-export function reveal(targets: gsap.DOMTarget, options: RevealOptions = {}) {
-  const { from = 0, to = 1, y = 24, start = "top 85%", scrub = false, stagger = 0, duration = 0.6 } =
-    options;
-
-  return gsap.fromTo(
-    targets,
-    { opacity: from, y },
-    scrub
-      ? {
-          opacity: to,
-          y: 0,
-          ease: "none",
-          scrollTrigger: { trigger: targets, start, end: "top 30%", scrub: true },
-        }
-      : {
-          opacity: to,
-          y: 0,
-          duration,
-          ease: "power2.out",
-          stagger,
-          scrollTrigger: { trigger: targets, start, toggleActions: "play none none none" },
-        }
+export function reveal(targets: Element | Element[], options: RevealOptions = {}) {
+  const { y = 24, stagger = 0, duration = 0.6 } = options;
+  const list = (Array.isArray(targets) ? targets : [targets]).filter(
+    (el) => el.getBoundingClientRect().top > window.innerHeight
   );
+  if (list.length === 0) return null;
+
+  gsap.set(list, { y });
+  return ScrollTrigger.batch(list, {
+    start: "top bottom-=48px",
+    once: true,
+    onEnter: (batch) =>
+      gsap.to(batch, { y: 0, duration, ease: "power2.out", stagger, overwrite: true }),
+  });
 }

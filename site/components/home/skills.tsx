@@ -20,9 +20,9 @@ type TabId = (typeof TABS)[number]["id"];
 /**
  * Skills — the skill matrix from PLAN.md §4, implemented with native WAI-ARIA
  * tabs (no dependency): role=tablist/tab/tabpanel, aria-selected, roving
- * tabindex, Left/Right arrows move focus, inactive panels are hidden. AI
- * skills render the violet "ai" Tag variant; backend/systems use "tech".
- * Terminal-flavored borders, scroll reveal guarded by useReducedMotion().
+ * tabindex, Left/Right arrows move focus, inactive panels are hidden. Tabs are
+ * the family's wide stamps (active = blue temper fill); the panel is a plate
+ * and skills are stamps. Armed reveal guarded by useReducedMotion().
  */
 export function Skills() {
   const [active, setActive] = React.useState<TabId>("ai");
@@ -52,7 +52,7 @@ export function Skills() {
   };
 
   return (
-    <section id="skills" className="py-32 md:py-48">
+    <section id="skills" className="pt-[72px] md:pt-28">
       <div className="mx-auto max-w-6xl px-4">
         <SectionHeader
           overline="Skills"
@@ -64,7 +64,7 @@ export function Skills() {
             role="tablist"
             aria-label="Skill groups"
             onKeyDown={onTablistKeyDown}
-            className="inline-flex max-w-full flex-wrap gap-1 rounded-md border border-border-default bg-surface-secondary p-1"
+            className="inline-flex max-w-full flex-wrap gap-2"
           >
             {TABS.map((tab) => {
               const selected = active === tab.id;
@@ -81,12 +81,7 @@ export function Skills() {
                   aria-controls={`skills-panel-${tab.id}`}
                   tabIndex={selected ? 0 : -1}
                   onClick={() => setActive(tab.id)}
-                  className={cn(
-                    "inline-flex h-11 items-center justify-center rounded px-4 font-mono text-sm transition-colors duration-200",
-                    selected
-                      ? "bg-surface-elevated text-text-primary"
-                      : "text-text-tertiary hover:text-text-primary"
-                  )}
+                  className="gs-stamp gs-stamp--wide bench-tab"
                 >
                   {tab.label}
                 </button>
@@ -99,14 +94,16 @@ export function Skills() {
               id={`skills-panel-${tab.id}`}
               role="tabpanel"
               aria-labelledby={`skills-tab-${tab.id}`}
-              className={cn(
-                "mt-6 flex flex-wrap gap-2 rounded-xl border border-border-default bg-surface-secondary p-6",
-                active !== tab.id && "hidden"
-              )}
+              className={cn("mt-4", active !== tab.id && "hidden")}
             >
-              {site.skills[tab.id].map((skill) => (
-                <Tag key={skill} label={skill} variant={tab.id === "ai" ? "ai" : "tech"} />
-              ))}
+              {/* the plate sets display:block, so hiding lives on this wrapper */}
+              <div className="gs-plate p-6">
+                <div className="flex flex-wrap gap-2">
+                  {site.skills[tab.id].map((skill) => (
+                    <Tag key={skill} label={skill} variant={tab.id === "ai" ? "ai" : "tech"} />
+                  ))}
+                </div>
+              </div>
             </div>
           ))}
         </div>
