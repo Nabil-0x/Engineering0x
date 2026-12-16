@@ -19,7 +19,7 @@ export function About() {
         />
         <div className="mt-12 flex max-w-2xl flex-col gap-6">
           <p className="text-[1.0625rem] leading-[1.7] text-text-secondary">
-            The open lab notebook of {site.name}, an {site.role}. Everything here
+            The open lab notebook of {site.name}, a {site.role}. Everything here
             is written where the work happens — at the same terminal, in the same repos, on the
             same infrastructure the lab runs on.
           </p>

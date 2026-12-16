@@ -18,7 +18,7 @@ const bootLines = [
   "$ work --focus",
   "information retrieval \u00B7 AI automation",
   "$ project --status",
-  "doshomikielts.com — building",
+  "doshomikielts.com — MVP launched",
   "$ git log --oneline -3",
   "BENI Global 10 — 522K articles \u00B7 10 languages",
   "CB-SentiLex — central bank stance benchmark",
@@ -55,7 +55,9 @@ export function Hero() {
           {site.intro}
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-          <Tag variant="status" status={site.availability.tone} label={site.availability.label} />
+          <a href={site.availability.href}>
+            <Tag variant="status" status={site.availability.tone} label={site.availability.label} />
+          </a>
           <SocialLinks />
         </div>
         <div className="mt-8 flex flex-wrap gap-3">

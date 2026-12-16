@@ -121,7 +121,7 @@ export function Footer() {
               </span>
             </a>
             <p className="text-sm leading-[1.55] text-text-secondary">
-              The open lab notebook of an {site.role}.
+              The open lab notebook of a {site.role}.
             </p>
           </div>
 
