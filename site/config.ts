@@ -23,7 +23,7 @@ export type Stat = {
   label: string;
 };
 
-export type SocialIcon = "mail" | "github" | "linkedin" | "x";
+export type SocialIcon = "mail" | "github" | "linkedin" | "x" | "glyphsmith";
 
 export type SocialLink = {
   icon: SocialIcon;
@@ -158,6 +158,7 @@ export const site = {
 /** Socials actually rendered = non-null links, in this order. */
 export const socials: SocialLink[] = [
   { icon: "mail", label: "Email", href: `mailto:${site.links.email}` },
+  { icon: "glyphsmith", label: "Glyphsmith", href: "https://glyphsmith.dev/" },
   { icon: "github", label: "GitHub", href: site.links.github },
   ...(site.links.linkedin
     ? [{ icon: "linkedin" as const, label: "LinkedIn", href: site.links.linkedin }]
