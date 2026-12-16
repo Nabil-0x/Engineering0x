@@ -38,6 +38,51 @@ export function Footer() {
             ))}
           </nav>
 
+          <nav aria-label="My other sites" className="flex flex-col gap-3">
+              <a
+                href="https://glyphsmith.dev/"
+                rel="me"
+                className="font-mono text-sm text-text-tertiary transition-colors duration-200 hover:text-text-primary"
+              >
+                glyphsmith.dev
+              </a>
+              <a
+                href="https://ann.iam.bd/"
+                rel="me"
+                className="font-mono text-sm text-text-tertiary transition-colors duration-200 hover:text-text-primary"
+              >
+                ann.iam.bd
+              </a>
+              <a
+                href="https://nabil.iam.bd/"
+                rel="me"
+                className="font-mono text-sm text-text-tertiary transition-colors duration-200 hover:text-text-primary"
+              >
+                nabil.iam.bd
+              </a>
+              <a
+                href="https://nabil.ami.bd/"
+                rel="me"
+                className="font-mono text-sm text-text-tertiary transition-colors duration-200 hover:text-text-primary"
+              >
+                nabil.ami.bd
+              </a>
+              <a
+                href="https://ubermensch.is-a.dev/"
+                rel="me"
+                className="font-mono text-sm text-text-tertiary transition-colors duration-200 hover:text-text-primary"
+              >
+                ubermensch.is-a.dev
+              </a>
+              <a
+                href="https://ann-naser-nabil.github.io/"
+                rel="me"
+                className="font-mono text-sm text-text-tertiary transition-colors duration-200 hover:text-text-primary"
+              >
+                ann-naser-nabil.github.io
+              </a>
+          </nav>
+
           <div className="flex flex-col gap-6">
             <SocialLinks />
             <a
