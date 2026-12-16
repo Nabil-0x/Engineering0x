@@ -36,6 +36,16 @@
 4. Port the markup from `snippets/<site>.html`. Replace the lockup name with the site's own wordmark and the footer legal line with the site's own text, verbatim.
 5. To update later, edit here, regenerate, and copy again into every repo. Check that the copies match with `cmp`.
 
+## Framework notes (from the first vendoring round)
+
+- **Cascade.** The kit's rules are unlayered and use single-class selectors. A site's own CSS wins only by loading later or by being more specific. Tailwind 4 puts its utilities in `@layer utilities`, so unlayered kit rules beat them (for example `.gs-plate { display: block }` beats `flex` or `hidden` on the same element). Override with a compound selector (`.gs-plate.my-card`) or a wrapper element instead of a utility. Where the kit link loads after the framework's CSS bundle (Next.js), kit rules win equal-specificity ties.
+- **Tailwind preflight.** If the site uses a Tailwind base reset from a plain stylesheet, load it before the kit.
+- **Formatters.** Prettier and lint-staged hooks will reformat the vendored CSS on commit. Add the vendored folder to `.prettierignore` (or the formatter's ignore list) so the copy stays byte-identical.
+- **Sites that already serve the same fonts** (glyphsmith.dev) may import the kit without its `@font-face` block (`sed "/^@font-face/d"`), so each face downloads once. Keep the rest byte-identical.
+- **Pills** are capped at 18em with an ellipsis. Put longer free text (a hero badge) in a site class, not in a pill.
+- **Hover contrast.** `--gs-steel` on `--gs-night-3` is 4.43:1, so a hovered link plate lifts its secondary text (`--gs-fg-3`) to `--gs-fg-2`. Don't set steel text directly inside a link plate; use `var(--gs-fg-3)`.
+- **Legal line.** The footer's legal line is each site's own text. A site that had none uses `© 2026 Ann Naser Nabil`, as in the snippets.
+
 ## Regenerating the snippets
 
 Edit `family.json` (or the builders in `family-markup.mjs`), then run:
@@ -49,11 +59,11 @@ The output depends only on `family.json` and `snippets/glyph-path.txt`, so a run
 
 ## Running crawl-diff
 
-Node 18+. It uses Playwright from `/home/magus/.local/lib/node_modules/@playwright/mcp/node_modules/playwright`, with no new dependency. It runs Playwright's bundled Chromium and falls back to `/usr/bin/chromium` (or use `--chromium <path>` / `CHROMIUM_PATH`).
+Node 18+. It uses Playwright from `/home/magus/.local/lib/node_modules/@playwright/mcp/node_modules/playwright`, with no new dependency. It tries Playwright's bundled Chromium first and falls back to `/usr/bin/chromium`. On this machine the bundled headless shell (revision 1226) is not installed, so it uses `/usr/bin/chromium`. You can also pass `--chromium <path>` or set `CHROMIUM_PATH`.
 
 ```sh
 node docs/family-kit/crawl-diff.mjs <crawlOrigin> <productionOrigin> [--baseline path] [--out json] [--report json]
-       [--max 400] [--wait 1500] [--concurrency 4] [--allow-known-404] [--bookmarks] [--no-sitemap] [--chromium path] [--quiet]
+       [--max 400] [--wait 1500] [--stable 2500] [--settle-max 15000] [--concurrency 4] [--allow-known-404] [--bookmarks] [--no-sitemap] [--chromium path] [--quiet]
 ```
 
 - `crawlOrigin`: what to crawl. Use a local preview (`http://localhost:4173`) or production.
@@ -64,7 +74,8 @@ node docs/family-kit/crawl-diff.mjs <crawlOrigin> <productionOrigin> [--baseline
 - `--allow-known-404`: tolerates baseline pages that were already 404 in the baseline (the 32 nabil.iam.bd tag/privacy/terms pages). Without it they must be 200, as §3.4 and §8 require. Only use it for checking production before the blog fix.
 
 What it does:
-- Same-origin BFS from `/` plus every `<loc>` in `/sitemap.xml`, rendered in Chromium, up to 400 pages, 4 in parallel.
+- Same-origin BFS from `/` plus every `<loc>` in `/sitemap.xml`, rendered in Chromium at 1440x900, up to 400 pages, 4 in parallel.
+- Each page settles before its links are read: networkidle, then `--wait` ms, then one scroll to the bottom to wake lazy sections. After that it waits until the link count holds still for `--stable` ms. A page with 3 or fewer links waits up to `--settle-max` ms, because ubermensch.* renders its links about 5 s after load. Links are collected as a union over the whole wait.
 - A page is keyed origin + pathname, with the query and hash dropped. Its status is the final document status after redirects.
 - Any baseline page that no link reaches anymore is probed directly. If it returns 200, it is reported as orphaned.
 - Outbound links are every other `a[href]` as the browser resolves it, `mailto:` as written, and same-origin files (pdf, xml, images, zip, mp4) as full production URLs. This matches the baseline's conventions. A different scheme counts as a different origin.
