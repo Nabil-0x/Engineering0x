@@ -83,11 +83,11 @@ export const site = {
     {
       name: "FinFact-BD",
       description:
-        "A benchmark for Bengali financial misinformation detection, accepted at the COLING 2026 FinNLP workshop.",
+        "A benchmark for Bengali financial misinformation detection. Paper in preparation.",
       stack: ["Python", "Transformers", "Bangla NLP"],
       href: "https://github.com/nabil0x/FinFact-BD",
-      status: "accepted", // "accepted at the COLING 2026 FinNLP workshop"
-      logNote: "COLING 2026 FinNLP workshop",
+      status: "in preparation", // paper not yet submitted
+      logNote: "paper in preparation",
     },
     {
       name: "CB-SentiLex",

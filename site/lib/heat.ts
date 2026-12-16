@@ -6,7 +6,7 @@
 export type Heat = "cold" | "heating" | "forged";
 
 const HOT =
-  /in (progress|development|revision)|preparing|draft|prototyp|building|wip|under review|submitted/i;
+  /in (progress|development|revision)|prepar(ing|ation)|draft|prototyp|building|wip|under review|submitted/i;
 const COLD = /archiv|retired|deprecated|planning|planned|upcoming|idea/i;
 
 export function heatOf(status: string | undefined | null): Heat {
