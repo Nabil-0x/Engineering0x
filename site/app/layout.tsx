@@ -3,12 +3,25 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Ann Naser Nabil — AI/ML Software Engineer",
+    default: "Ann Naser Nabil — Researcher and AI systems builder · Engineering notebook",
     template: "%s · Ann Naser Nabil",
   },
   description:
     "Notes from the lab bench: applied AI/ML engineering, backend systems, and the craft of building software that actually ships.",
   metadataBase: new URL("https://nabil.dev.bd"),
+  openGraph: {
+    type: "website",
+    url: "https://nabil.dev.bd/",
+    siteName: "Ann Naser Nabil",
+    title: "Ann Naser Nabil — Researcher and AI systems builder · Engineering notebook",
+    description:
+      "Notes from the lab bench: applied AI/ML engineering, backend systems, and the craft of building software that actually ships.",
+  },
+  twitter: {
+    card: "summary",
+    site: "@ann_naser",
+    creator: "@ann_naser",
+  },
 };
 
 /**
@@ -22,13 +35,17 @@ const personJsonLd = {
   "@id": "https://glyphsmith.dev/#person",
   name: "Ann Naser Nabil",
   url: "https://glyphsmith.dev/",
+  jobTitle: "Researcher and AI systems builder",
   mainEntityOfPage: "https://nabil.dev.bd/",
-  worksFor: {
-    "@type": "Organization",
-    "@id": "https://glyphsmith.dev/#org",
-    name: "Glyphsmith",
-    url: "https://glyphsmith.dev/",
-  },
+  worksFor: [
+    {
+      "@type": "Organization",
+      "@id": "https://glyphsmith.dev/#org",
+      name: "Glyphsmith",
+      url: "https://glyphsmith.dev/",
+    },
+    { "@type": "Organization", name: "Doshomik IELTS", url: "https://doshomikielts.com" },
+  ],
   sameAs: [
     "https://glyphsmith.dev/",
     "https://github.com/nabil0x",
@@ -36,7 +53,10 @@ const personJsonLd = {
     "https://scholar.google.com/citations?user=QtwobpUAAAAJ",
     "https://orcid.org/0009-0006-3561-045X",
     "https://x.com/ann_naser",
+    "https://github.com/ann-naser-nabil",
     "https://huggingface.co/AnnNaserNabil",
+    "https://www.kaggle.com/annnasernabil",
+    "https://ann-naser.medium.com/",
     "https://ann.iam.bd/",
     "https://nabil.iam.bd/",
     "https://nabil.ami.bd/",

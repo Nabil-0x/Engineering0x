@@ -4,7 +4,6 @@
  * Edit this file, not the components. Every section reads from here.
  *
  * ── Remaining TODO — user content ──────────────────────────────────────────
- *  • twitter:  paste your X/Twitter profile URL (currently null → not rendered)
  *  • skills:   trim or extend to what you actually use
  * ────────────────────────────────────────────────────────────────────────────
  */
@@ -44,14 +43,15 @@ export const site = {
 
   /* Identity */
   name: "Ann Naser Nabil",
-  role: "AI/ML software engineer",
+  role: "researcher and AI systems builder",
   headline: "From the lab bench to production.",
   intro:
-    "The open lab notebook of Ann Naser Nabil — an AI/ML software engineer: applied research, systems that stay up, and the craft of shipping software in the open.",
+    "The open lab notebook of Ann Naser Nabil — a researcher and AI systems builder: applied research, systems that stay up, and the craft of shipping software in the open.",
 
-  /* Availability badge (hero) */
+  /* Availability badge (hero): the hub's commission framing */
   availability: {
-    label: "open to work",
+    label: "Open to commissions",
+    href: "https://glyphsmith.dev/#contact",
     tone: "success", // success | warning | error → status token
   },
 
@@ -60,7 +60,7 @@ export const site = {
     email: "ann.n.nabil@gmail.com",
     github: "https://github.com/nabil0x",
     linkedin: "https://www.linkedin.com/in/ann-naser-nabil",
-    twitter: null, // TODO: paste your X/Twitter profile URL
+    twitter: "https://x.com/ann_naser",
   },
 
   /* Nav anchors — order matters; only link to sections that exist on the page */
@@ -95,7 +95,7 @@ export const site = {
         "Bangladesh Bank monetary policy stance detection benchmark, built with a weak-supervision framework.",
       stack: ["Python", "Weak supervision", "Bangla NLP"],
       href: "https://github.com/nabil0x/CB-Sentilex-Bengali",
-      status: "released", // "released with a DOI" (Writing)
+      status: "in revision", // paper in revision; benchmark released with a DOI
       logNote: "benchmark + DOI",
     },
     {
@@ -109,7 +109,7 @@ export const site = {
     {
       name: "Tracehouse",
       description: "A local-first terminal intelligence platform.",
-      stack: ["Python", "Terminal", "Local-first"],
+      stack: ["Rust", "Terminal", "Local-first"],
       href: "https://github.com/nabil0x/tracehouse",
       logNote: "local-first terminal platform",
     },
@@ -123,14 +123,14 @@ export const site = {
       dateTime: "2026-06-08",
       title: "BENI Global 10: economic narratives across 10 languages",
       excerpt:
-        "A multilingual economic narrative corpus — 522,397 economically-relevant articles in 10 languages across 7 language families, filtered from 2.8M raw documents.",
+        "A multilingual economic narrative corpus — 522,397 economically-relevant articles in 10 languages across 7 language families, filtered from 2.8M raw documents. Preprint on arXiv (2606.10225).",
       tags: [
         { label: "Bangla NLP", variant: "ai" },
         { label: "Multilingual", variant: "ai" },
-        { label: "published", variant: "status", status: "success" },
+        { label: "arXiv preprint", variant: "status", status: "success" },
       ],
       href: "https://github.com/nabil0x/beni-multilingual",
-      status: "published", // tagged "published"
+      status: "arXiv preprint", // arXiv:2606.10225
       logNote: "522K articles · 10 languages",
     },
     {
@@ -139,13 +139,15 @@ export const site = {
       dateTime: "2026-07-13",
       title: "CB-SentiLex: an auditable weak-supervision framework for central bank stance",
       excerpt:
-        "Stance detection over Bangladesh Bank monetary policy statements (2006–2026): 7,432 classified sentences, a curated lexicon and a trained DistilBERT checkpoint, released with a DOI.",
+        "Stance detection over Bangladesh Bank monetary policy statements (2006–2026): 7,432 classified sentences, a curated lexicon and a trained DistilBERT checkpoint, released with a DOI (10.5281/zenodo.21337423). Paper in revision.",
       tags: [
         { label: "Bangla NLP", variant: "ai" },
         { label: "Weak supervision", variant: "tech" },
+        { label: "in revision", variant: "status", status: "warning" },
         { label: "DOI", variant: "status", status: "success" },
       ],
       href: "https://github.com/nabil0x/CB-Sentilex-Bengali",
+      status: "in revision",
     },
     {
       category: "Tutorial",
