@@ -43,6 +43,7 @@ const personJsonLd = {
       "@id": "https://glyphsmith.dev/#org",
       name: "Glyphsmith",
       url: "https://glyphsmith.dev/",
+      sameAs: ["https://www.linkedin.com/company/glyphsmith"],
     },
     { "@type": "Organization", name: "Doshomik IELTS", url: "https://doshomikielts.com" },
   ],
