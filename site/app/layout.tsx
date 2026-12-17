@@ -64,6 +64,7 @@ const personJsonLd = {
     "https://www.linkedin.com/in/ann-naser-nabil",
     "https://scholar.google.com/citations?user=QtwobpUAAAAJ",
     "https://orcid.org/0009-0006-3561-045X",
+    "https://www.wikidata.org/wiki/Q142707473",
     "https://x.com/ann_naser",
     "https://github.com/ann-naser-nabil",
     "https://huggingface.co/AnnNaserNabil",
