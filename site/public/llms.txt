@@ -1,0 +1,40 @@
+# Ann Naser Nabil: engineering notebook (nabil.dev.bd)
+
+> nabil.dev.bd is the open lab notebook of Ann Naser Nabil, a researcher and AI systems builder based in Dhaka, Bangladesh: applied research, systems that stay up, and the craft of shipping software in the open. It is Chapter V ("The engineering") of the Glyphsmith family, whose hub is https://glyphsmith.dev. Then the systems have to stay up: this is the engineering notebook, what gets built, how it is tested, and what broke.
+
+Ann Naser Nabil is lead technical architect at Doshomik IELTS (https://doshomikielts.com, MVP launched), an AI engineer at B2G Soft and Research Operation Lead at ResearchDen (Bangla NLP), while completing an MSc in Economics at Jahangirnagar University. Contact: ann.n.nabil@gmail.com. Commissions go through Glyphsmith: https://glyphsmith.dev/#contact
+
+## Projects
+- [FinFact-BD](https://github.com/nabil0x/FinFact-BD): A benchmark for Bengali financial misinformation detection. Paper in preparation. Python, Transformers, Bangla NLP. Hub page: https://research.glyphsmith.dev/finfact-bd
+- [CB-SentiLex](https://github.com/nabil0x/CB-Sentilex-Bengali): A Bangladesh Bank monetary policy stance detection benchmark, built with a weak-supervision framework. Paper in revision; benchmark released with a DOI (https://doi.org/10.5281/zenodo.21337423). Hub page: https://research.glyphsmith.dev/cb-sentilex
+- [RAG Playbook](https://github.com/nabil0x/rag-playbook): A hands-on RAG portfolio: 34 project cards and 10 concept tracks; every lab swaps one pipeline component and measures what changed. Hub page: https://tools.glyphsmith.dev/rag-playbook
+- [Tracehouse](https://github.com/nabil0x/tracehouse): A local-first terminal intelligence platform, in Rust: it records commands, output, git context and AI-agent activity and turns them into a searchable local dashboard. Hub page: https://tools.glyphsmith.dev/tracehouse
+
+## Writing
+- [BENI Global 10: economic narratives across 10 languages](https://github.com/nabil0x/beni-multilingual) (Jun 8, 2026): A multilingual economic narrative corpus: 522,397 economically relevant articles in 10 languages across 7 language families, filtered from 2.8M raw documents. Preprint on arXiv: https://arxiv.org/abs/2606.10225
+- [CB-SentiLex: an auditable weak-supervision framework for central bank stance](https://github.com/nabil0x/CB-Sentilex-Bengali) (Jul 13, 2026): Stance detection over Bangladesh Bank monetary policy statements (2006–2026): 7,432 classified sentences, a curated lexicon and a trained DistilBERT checkpoint. Paper in revision.
+- [RAG the way it is actually engineered](https://github.com/nabil0x/rag-playbook) (Aug 2, 2026): Every lab swaps one part of the RAG pipeline (loading, chunking, retrieval, reranking, evaluation) and measures what changed.
+
+## What I work with
+- AI/ML: Python, PyTorch, Transformers, RAG pipelines, LoRA fine-tuning
+- Backend: TypeScript, Node.js, FastAPI, DuckDB, PostgreSQL, n8n
+- Systems: Docker, GitHub Actions, Linux, CI/CD
+
+## Pages
+- [Home](https://nabil.dev.bd/): Work, about, skills, writing, projects and contact, on one page
+
+## The Glyphsmith family
+- https://glyphsmith.dev/: Hub. The research and engineering practice (full index: https://glyphsmith.dev/llms.txt)
+- https://ubermensch.is-a.dev/: Chapter I, the newsroom
+- https://ann-naser-nabil.github.io/: Chapter II, the economics (academic site)
+- https://ann.iam.bd/: Chapter III, the research
+- https://nabil.ami.bd/: Chapter IV, the automation
+- https://nabil.dev.bd/: Chapter V, the engineering notebook (this site)
+- https://nabil.iam.bd/: Chapter VI, the journal (blog)
+
+## Elsewhere
+- https://github.com/Nabil0x
+- https://www.linkedin.com/in/ann-naser-nabil/
+- https://scholar.google.com/citations?user=QtwobpUAAAAJ
+- https://orcid.org/0009-0006-3561-045X
+- https://x.com/ann_naser
