@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Ann Naser Nabil — Researcher and AI systems builder · Engineering notebook",
+    default: "Ann Naser Nabil | Researcher and AI systems builder · Engineering notebook",
     template: "%s · Ann Naser Nabil",
   },
   description:
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://nabil.dev.bd/",
     siteName: "Ann Naser Nabil",
-    title: "Ann Naser Nabil — Researcher and AI systems builder · Engineering notebook",
+    title: "Ann Naser Nabil | Researcher and AI systems builder · Engineering notebook",
     description:
       "Notes from the lab bench: applied AI/ML engineering, backend systems, and the craft of building software that actually ships.",
   },
